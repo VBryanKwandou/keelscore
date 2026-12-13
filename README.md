@@ -223,9 +223,9 @@ Data powered by CoinGecko (official logo, linked to https://www.coingecko.com/en
 
 ## 9. Screenshots
 
-| Home | Report | Mobile |
-|---|---|---|
-| ![Home](docs/screenshots/home-light.png) | ![Report](docs/screenshots/report.png) | ![Mobile](docs/screenshots/mobile.png) |
+| Home | Report | Mobile | Knockout |
+|---|---|---|---|
+| ![Home](docs/screenshots/home-light.png) | ![Report](docs/screenshots/report.png) | ![Mobile](docs/screenshots/mobile.png) | ![Knockout](docs/screenshots/report-knockout.png) |
 
 ## 10. Built during the hackathon
 

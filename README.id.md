@@ -227,9 +227,9 @@ Data powered by CoinGecko (logo resmi, tertaut ke https://www.coingecko.com/en/a
 
 ## 9. Tangkapan layar
 
-| Beranda | Laporan | Ponsel |
-|---|---|---|
-| ![Beranda](docs/screenshots/home-light.png) | ![Laporan](docs/screenshots/report.png) | ![Ponsel](docs/screenshots/mobile.png) |
+| Beranda | Laporan | Ponsel | Knockout |
+|---|---|---|---|
+| ![Beranda](docs/screenshots/home-light.png) | ![Laporan](docs/screenshots/report.png) | ![Ponsel](docs/screenshots/mobile.png) | ![Knockout](docs/screenshots/report-knockout.png) |
 
 ## 10. Dibangun selama hackathon
 
