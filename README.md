@@ -8,7 +8,7 @@ Keelscore is a health and safety check for Solana tokens. Paste a coin name, a C
 
 Keelscore rates a token's current condition. It does **not** forecast price, and the project's own backtest, published in full, shows why it must not claim to.
 
-
+**Live app:** https://keelscore.vercel.app
 
 ![Keelscore home, light theme](docs/screenshots/home-light.png)
 
@@ -232,7 +232,7 @@ All settings are environment variables, read from `.env.local` in development an
 | Path | What it shows |
 |---|---|
 | `/` | Hero with the search box, three example buttons (`bonk`, `jupiter-exchange-solana`, and a fresh memecoin picked live from CoinGecko trending and new pools), a sample report card, the agent pipeline, and an interactive rubric simulator that runs the real scoring functions in your browser |
-| `/analyze?q=<query>` | Runs an analysis and shows the full report: rating, score, knockout, indicators, evidence drawer, findings, counter-argument, self-checks, cross-checks, rejected sentences, agent trace, hash, download and record buttons |
+| `/analyze?q=<query>` | Runs an analysis and shows the full report (without `q`, the page shows the search box and examples): rating, score, knockout, indicators, evidence drawer, findings, counter-argument, self-checks, cross-checks, rejected sentences, agent trace, hash, download and record buttons |
 | `/method` | The full rubric with thresholds, units and the citation behind each indicator; the scoring formula; the knockout rule; the out-of-scope rule |
 | `/proof` | The backtest: the primary test, the robustness check and the exploratory drawdown test, with every rho, p-value and N, read live from `/api/backtest` |
 | `/verify` | Paste a devnet transaction signature and choose the downloaded report JSON; the page reads the memo from devnet and recomputes the hash in your browser |
@@ -876,6 +876,7 @@ Put it behind a reverse proxy with HTTPS. No database or persistent disk is need
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-13 | First public version: rubric and knockout, CoinGecko and Solana data, three agents with input and number gates, evidence drawer and agent trace, report hash, devnet record and `/verify`, backtest and `/proof`, `/method`, 204 languages with first-visit language from country, light and dark themes, one-click launcher, demo video |
+| 0.1.1 | 2026-12-13 | `/analyze` without a query now shows the search box and examples; hero title without the coloured italic word; decorative grid, gradients and blur in animations removed; body text uses the system font |
 
 Keelscore was started on 2026-12-08; everything in this repository was built from then on.
 
@@ -6055,6 +6056,1995 @@ HTTP 200, wall time 7.3 s
   "attribution": "Data by CoinGecko",
   "model": "gemini-3.5-flash",
   "durationMs": 7155
+}
+```
+
+</details>
+
+### dogwifhat (`dogwifcoin`): Healthy 95.0, deterministic mode
+
+HTTP 200, wall time 1.4 s
+
+<details>
+<summary>Open the complete response</summary>
+
+```json
+{
+  "version": "keelscore/v1",
+  "mode": "deterministic",
+  "agentsRun": [],
+  "query": "dogwifcoin",
+  "asOf": "2026-12-12T14:53:16.469Z",
+  "coin": {
+    "coinId": "dogwifcoin",
+    "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+    "name": "dogwifhat",
+    "symbol": "WIF",
+    "image": "https://coin-images.coingecko.com/coins/images/33566/small/dogwifhat.jpg?1702499428",
+    "categories": [
+      "Solana Ecosystem",
+      "Meme",
+      "Dog-Themed",
+      "Solana Meme",
+      "GMCI Meme Index",
+      "GMCI Index",
+      "Unichain Ecosystem"
+    ],
+    "priceUsd": 0.113806,
+    "marketCapUsd": 113675091
+  },
+  "indicators": [
+    {
+      "id": "D1a",
+      "dimension": "Market",
+      "name": "Liquidity depth",
+      "value": 3412484.2480000015,
+      "display": "$3.41M",
+      "score": 100,
+      "rule": "100 if pool reserves >= $1,000,000; 50 if >= $100,000; 0 below (got 100)",
+      "evidenceIds": [
+        "E6",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Liquidity depth is $3.41M, which scores 100 under the rule \"100 if pool reserves >= $1,000,000; 50 if >= $100,000; 0 below\" (E6, E-calc)."
+    },
+    {
+      "id": "D1b",
+      "dimension": "Market",
+      "name": "Turnover (24h volume / market cap)",
+      "value": 0.18225022577725494,
+      "display": "0.1823",
+      "score": 100,
+      "rule": "100 if 0.01 to 1.0; 50 if 0.002 to 0.01 or 1.0 to 3.0; 0 otherwise (dead or likely wash trading) (got 100)",
+      "evidenceIds": [
+        "E1",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Turnover (24h volume / market cap) is 0.182, which scores 100 under the rule \"100 if 0.01 to 1.0; 50 if 0.002 to 0.01 or 1.0 to 3.0; 0 otherwise (dead or likely wash trading)\" (E1, E-calc)."
+    },
+    {
+      "id": "D1c",
+      "dimension": "Market",
+      "name": "Investor attention (watchlist users)",
+      "value": 118955,
+      "display": "118,955",
+      "score": 100,
+      "rule": "100 if >= 100,000; 50 if >= 10,000; 0 below (got 100)",
+      "evidenceIds": [
+        "E1",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Investor attention (watchlist users) is 118,955, which scores 100 under the rule \"100 if >= 100,000; 50 if >= 10,000; 0 below\" (E1, E-calc)."
+    },
+    {
+      "id": "D2a",
+      "dimension": "Onchain safety",
+      "name": "Mint authority revoked",
+      "value": "revoked",
+      "display": "revoked",
+      "score": 100,
+      "rule": "100 if revoked (null, or moved to an address no one can sign for); 0 if set, which is a knockout (rating Risky) (got 100)",
+      "evidenceIds": [
+        "E3",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Mint authority revoked is revoked, which scores 100 under the rule \"100 if revoked (null, or moved to an address no one can sign for); 0 if set, which is a knockout (rating Risky)\" (E3, E-calc)."
+    },
+    {
+      "id": "D2b",
+      "dimension": "Onchain safety",
+      "name": "Freeze authority revoked",
+      "value": "revoked",
+      "display": "revoked",
+      "score": 100,
+      "rule": "100 if revoked (null, or moved to an address no one can sign for); 0 if set, which is a knockout (rating Risky) (got 100)",
+      "evidenceIds": [
+        "E3",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Freeze authority revoked is revoked, which scores 100 under the rule \"100 if revoked (null, or moved to an address no one can sign for); 0 if set, which is a knockout (rating Risky)\" (E3, E-calc)."
+    },
+    {
+      "id": "D2c",
+      "dimension": "Onchain safety",
+      "name": "Top-10 holder share",
+      "value": 44.8823,
+      "display": "44.88%",
+      "score": 50,
+      "rule": "100 if <= 30%; 50 if <= 50%; 0 above 50% (got 50)",
+      "evidenceIds": [
+        "E5",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Top-10 holder share is 44.88%, which scores 50 under the rule \"100 if <= 30%; 50 if <= 50%; 0 above 50%\" (E5, E-calc)."
+    },
+    {
+      "id": "D2d",
+      "dimension": "Onchain safety",
+      "name": "GeckoTerminal trust score",
+      "value": 84.00000000000001,
+      "display": "84.0",
+      "score": 100,
+      "rule": "100 if >= 70; 50 if >= 40; 0 below (got 100)",
+      "evidenceIds": [
+        "E5",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "GeckoTerminal trust score is 84.0, which scores 100 under the rule \"100 if >= 70; 50 if >= 40; 0 below\" (E5, E-calc)."
+    },
+    {
+      "id": "D3a",
+      "dimension": "Performance",
+      "name": "30-day return vs SOL",
+      "value": 3.499471977698697,
+      "display": "+3.5 pp",
+      "score": 100,
+      "rule": "100 if above 0 pp; 50 if -20 pp to 0; 0 below -20 pp (got 100)",
+      "evidenceIds": [
+        "E4",
+        "E2",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "30-day return vs SOL is +3.5 pp, which scores 100 under the rule \"100 if above 0 pp; 50 if -20 pp to 0; 0 below -20 pp\" (E4, E2, E-calc)."
+    },
+    {
+      "id": "D3b",
+      "dimension": "Tokenomics",
+      "name": "Market cap / FDV",
+      "value": 1,
+      "display": "1.00",
+      "score": 100,
+      "rule": "100 if >= 0.8; 50 if >= 0.5; 0 below (got 100)",
+      "evidenceIds": [
+        "E1",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Market cap / FDV is 1.00, which scores 100 under the rule \"100 if >= 0.8; 50 if >= 0.5; 0 below\" (E1, E-calc)."
+    },
+    {
+      "id": "D3c",
+      "dimension": "Resilience",
+      "name": "Days of price history",
+      "value": 1096,
+      "display": "1,096 days",
+      "score": 100,
+      "rule": "100 if >= 365 days; 50 if >= 90 days; 0 below (got 100)",
+      "evidenceIds": [
+        "E4",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Days of price history is 1,096 days, which scores 100 under the rule \"100 if >= 365 days; 50 if >= 90 days; 0 below\" (E4, E-calc)."
+    }
+  ],
+  "score": 95,
+  "outlook": "Healthy",
+  "knockout": false,
+  "findings": [
+    {
+      "text": "dogwifhat ranks #14 by market cap among the coins CoinGecko lists in \"Meme\".",
+      "evidenceIds": [
+        "E7",
+        "E-calc"
+      ]
+    },
+    {
+      "text": "Its market cap of $113.68M is below the median of 20 category peers, $151.97M.",
+      "evidenceIds": [
+        "E1",
+        "E7",
+        "E-calc"
+      ]
+    },
+    {
+      "text": "Over 30 days the coin moved -25.0%, better than the peer median of -27.9%.",
+      "evidenceIds": [
+        "E1",
+        "E7",
+        "E-calc"
+      ]
+    },
+    {
+      "text": "Its Solana pools hold $3.41M in reserves in total.",
+      "evidenceIds": [
+        "E6",
+        "E-calc"
+      ]
+    },
+    {
+      "text": "The ten largest holders own 44.88% of the supply.",
+      "evidenceIds": [
+        "E5",
+        "E-calc"
+      ]
+    },
+    {
+      "text": "CoinGecko has 1096 days of daily price history for it.",
+      "evidenceIds": [
+        "E4",
+        "E-calc"
+      ]
+    }
+  ],
+  "counterArgument": "The score of 95 rests on current market data. A coin can lose most of its value quickly even when today's liquidity, attention and history look healthy, and none of these indicators measures the team, the product or token unlocks.",
+  "selfChecks": [
+    "Open the mint on a block explorer (https://explorer.solana.com/address/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm) and confirm the mint and freeze authority yourself.",
+    "Look at the pools on GeckoTerminal (https://www.geckoterminal.com/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm) to see where liquidity sits and whether it is locked.",
+    "Check the top holders list for exchange wallets versus team or unknown wallets before trusting the concentration figure.",
+    "Read the CoinGecko page (https://www.coingecko.com/en/coins/dogwifcoin) for the token unlock schedule and supply details."
+  ],
+  "rejected": [],
+  "crossChecks": [
+    {
+      "name": "mint authority: CoinGecko vs Solana RPC",
+      "ok": true,
+      "detail": "CoinGecko reports \"no\", Solana RPC reports null (revoked)"
+    },
+    {
+      "name": "freeze authority: CoinGecko vs Solana RPC",
+      "ok": true,
+      "detail": "CoinGecko reports \"no\", Solana RPC reports null (revoked)"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "coingecko",
+      "endpoint": "/coins/dogwifcoin",
+      "fetchedAt": "2026-12-12T14:53:16.969Z",
+      "data": {
+        "id": "dogwifcoin",
+        "symbol": "wif",
+        "name": "dogwifhat",
+        "image": "https://coin-images.coingecko.com/coins/images/33566/small/dogwifhat.jpg?1702499428",
+        "categories": [
+          "Solana Ecosystem",
+          "Meme",
+          "Dog-Themed",
+          "Solana Meme",
+          "GMCI Meme Index",
+          "GMCI Index",
+          "Unichain Ecosystem"
+        ],
+        "platforms": {
+          "solana": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+          "unichain": "0x97fadb3d000b953360fd011e173f12cddb5d70fa"
+        },
+        "watchlist_portfolio_users": 118955,
+        "genesis_date": null,
+        "market_data": {
+          "current_price_usd": 0.113806,
+          "market_cap_usd": 113675091,
+          "fully_diluted_valuation_usd": 113675091,
+          "total_volume_usd": 20717311,
+          "market_cap_fdv_ratio": 1,
+          "price_change_percentage_30d": -24.95887
+        }
+      }
+    },
+    {
+      "id": "E2",
+      "source": "coingecko",
+      "endpoint": "/coins/solana/market_chart?vs_currency=usd&days=max&interval=daily",
+      "fetchedAt": "2026-12-12T14:53:17.271Z",
+      "data": {
+        "length": 2439,
+        "first": [
+          1586476800000,
+          0.7437452104269077
+        ],
+        "at30": [
+          1794441600000,
+          83.24287362653438
+        ],
+        "last": [
+          1797087090000,
+          58.164982746052466
+        ],
+        "note": "trimmed to the points used: first, the last point at or before 30 days ago, and last; length = original number of daily points"
+      }
+    },
+    {
+      "id": "E3",
+      "source": "solana-rpc",
+      "endpoint": "getAccountInfo(EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm, jsonParsed)",
+      "fetchedAt": "2026-12-12T14:53:17.334Z",
+      "data": {
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "supply": "998836223434312",
+        "decimals": 6,
+        "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+    },
+    {
+      "id": "E4",
+      "source": "coingecko",
+      "endpoint": "/coins/dogwifcoin/market_chart?vs_currency=usd&days=max&interval=daily",
+      "fetchedAt": "2026-12-12T14:53:17.727Z",
+      "data": {
+        "length": 1097,
+        "first": [
+          1702425600000,
+          0.004696353598508952
+        ],
+        "at30": [
+          1794441600000,
+          0.15517690894286462
+        ],
+        "last": [
+          1797087120000,
+          0.11385841965159411
+        ],
+        "note": "trimmed to the points used: first, the last point at or before 30 days ago, and last; length = original number of daily points"
+      }
+    },
+    {
+      "id": "E5",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/info",
+      "fetchedAt": "2026-12-12T14:53:17.742Z",
+      "data": {
+        "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+        "name": "dogwifhat",
+        "symbol": "$WIF",
+        "coingecko_coin_id": "dogwifcoin",
+        "gt_score": 84.00000000000001,
+        "gt_score_details": {
+          "pool": 100,
+          "transaction": 64,
+          "creation": 100,
+          "info": 100,
+          "holders": 75
+        },
+        "mint_authority": "no",
+        "freeze_authority": "no",
+        "holders": {
+          "count": 264919,
+          "distribution_percentage": {
+            "top_10": "44.8823",
+            "11_20": "11.2121",
+            "21_40": "13.8883",
+            "rest": "30.0173"
+          },
+          "last_updated": "2026-12-12T14:52:06Z"
+        },
+        "categories": [
+          "With Something",
+          "Dog",
+          "Animal"
+        ],
+        "image_url": "https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428"
+      }
+    },
+    {
+      "id": "E6",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/pools",
+      "fetchedAt": "2026-12-12T14:53:17.837Z",
+      "data": {
+        "count": 20,
+        "pools": [
+          {
+            "address": "EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx",
+            "name": "$WIF / SOL",
+            "dex": "raydium",
+            "reserve_in_usd": 3253912.6665,
+            "pool_created_at": "2023-11-20T20:10:04Z"
+          },
+          {
+            "address": "D6NdKrKNQPmRZCCnG1GqXtF7MMoHB7qR6GU5TkG59Qz1",
+            "name": "$WIF / SOL",
+            "dex": "orca",
+            "reserve_in_usd": 82306.0506,
+            "pool_created_at": "2026-05-01T00:00:06Z"
+          },
+          {
+            "address": "6YxMPqMWHVq6NNdfH2cgJFWjK6fwa5KUbixgszauenbP",
+            "name": "wifout / $WIF",
+            "dex": "raydium",
+            "reserve_in_usd": 17680.8938,
+            "pool_created_at": "2026-09-15T14:20:58Z"
+          },
+          {
+            "address": "CN8M75cH57DuZNzW5wSUpTXtMrSfXBFScJoQxVCgAXes",
+            "name": "$WIF / USDC",
+            "dex": "orca",
+            "reserve_in_usd": 6780.3461,
+            "pool_created_at": "2023-12-10T19:43:03Z"
+          },
+          {
+            "address": "6qgyDW4fHvpTAmfNZvPAuETEbVwRKFVAuuHfNzvEmPkY",
+            "name": "$WIF / SOL",
+            "dex": "orca",
+            "reserve_in_usd": 10563.5394,
+            "pool_created_at": "2023-12-11T23:23:03Z"
+          },
+          {
+            "address": "9DiWkYmtqEpMD6JwpZDuhoNCnaSZKY4vycmYCZCfbZJ9",
+            "name": "TICK / $WIF",
+            "dex": "pump-fun",
+            "reserve_in_usd": 2712.1069,
+            "pool_created_at": "2026-12-11T17:00:04Z"
+          },
+          {
+            "address": "A6cVoMU1Z7oRi9R774QarVxHUmHPQkxQfYVFGNQuAx2b",
+            "name": "$WIF / SOL",
+            "dex": "orca",
+            "reserve_in_usd": 2430.8623,
+            "pool_created_at": "2023-12-15T11:43:02Z"
+          },
+          {
+            "address": "AishPhdJXUHpo3zg2gt5AVfdUg3MPmf8DV8FButvbRJ6",
+            "name": "POPCAT / $WIF",
+            "dex": "orca",
+            "reserve_in_usd": 1912.612,
+            "pool_created_at": "2024-08-20T11:15:05Z"
+          },
+          {
+            "address": "5rxahS44QWDXbCvUvTvNyvSdS3NMTi6XEGnULEfQ1Xd4",
+            "name": "$WIF / SOL",
+            "dex": "meteora",
+            "reserve_in_usd": 10558.7567,
+            "pool_created_at": "2024-03-20T03:23:17Z"
+          },
+          {
+            "address": "2os1rZFfN3qkr9WyGNXjCKLZ3i4RDGeqjMbRsp72gyia",
+            "name": "Chuchu / $WIF",
+            "dex": "pump-fun",
+            "reserve_in_usd": 2342.5088,
+            "pool_created_at": "2026-11-24T14:47:46Z"
+          },
+          {
+            "address": "2h4mDzFMMsniycsTiPuTfif1FjPwXrjYVcDEpKmoGEMV",
+            "name": "BURQA / $WIF",
+            "dex": "pump-fun",
+            "reserve_in_usd": 2475.4266,
+            "pool_created_at": "2026-12-12T01:33:41Z"
+          },
+          {
+            "address": "4mMDQ5kG9fFrBSQeedErsUoTBhY5KKnsKWGvenXRTwSy",
+            "name": "$WIF / SOL 1%",
+            "dex": "raydium-clmm",
+            "reserve_in_usd": 1839.9925,
+            "pool_created_at": "2024-02-08T02:04:35Z"
+          },
+          {
+            "address": "D8mqR699iGyKicBWj68bL8D3CX6dNR7Qtah3yGkyPnGz",
+            "name": "WIFXMAS / $WIF",
+            "dex": "pump-fun",
+            "reserve_in_usd": 2443.9404,
+            "pool_created_at": "2026-11-22T03:09:26Z"
+          },
+          {
+            "address": "56Ekyu6uBpTna3LR2qkjHjNbDNkCLWK2Lt3uWh7J2R8Z",
+            "name": "Bonk / $WIF",
+            "dex": "orca",
+            "reserve_in_usd": 1559.5709,
+            "pool_created_at": "2026-05-01T00:45:07Z"
+          },
+          {
+            "address": "58oVxJHmvQoxL2GTCP9JrAYQt3PLJ8ApQwkZcjgmmSco",
+            "name": "$WIF / USDC",
+            "dex": "meteora",
+            "reserve_in_usd": 2893.0523,
+            "pool_created_at": "2024-03-20T03:23:17Z"
+          },
+          {
+            "address": "8Ve9KtGNtLRxCQNAVfkHEP5GRZHjdj6BjB1RQFZewG6V",
+            "name": "$WIF / SOL",
+            "dex": "meteora",
+            "reserve_in_usd": 3714.6952,
+            "pool_created_at": "2024-03-19T03:11:43Z"
+          },
+          {
+            "address": "AHHyKvih6HEwSXyp4955CKKfcxd2kCS2dZSJyRPUbMQL",
+            "name": "FLY / $WIF",
+            "dex": "raydium-clmm",
+            "reserve_in_usd": 1001.9887,
+            "pool_created_at": "2026-11-17T05:52:00Z"
+          },
+          {
+            "address": "FiPv5JSMvzYHWVtShPcUj9C9oAN4BFrBy1yFzHo2f1M",
+            "name": "Coinomi / $WIF",
+            "dex": "orca",
+            "reserve_in_usd": 2649.907,
+            "pool_created_at": "2025-11-21T11:47:41Z"
+          },
+          {
+            "address": "BWB9XA6Gic4iAsaQjX8ssszHLBX8CGurVm4sGWZa2nwb",
+            "name": "SC / $WIF",
+            "dex": "orca",
+            "reserve_in_usd": 2080.8933,
+            "pool_created_at": "2024-03-29T20:36:00Z"
+          },
+          {
+            "address": "6SaMkkU1keE64sGWERDsJ84TZLqVCw2J22rzc7n21yzB",
+            "name": "DFN / $WIF",
+            "dex": "orca",
+            "reserve_in_usd": 624.438,
+            "pool_created_at": "2026-04-03T20:34:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E-calc",
+      "source": "computed",
+      "endpoint": "computed:indicators",
+      "fetchedAt": "2026-12-12T14:53:17.838Z",
+      "data": {
+        "note": "values computed by code from the cited evidence",
+        "liquidity_usd": 3412484.2480000015,
+        "turnover": 0.18225022577725494,
+        "watchlist_users": 118955,
+        "top10_pct": 44.8823,
+        "gt_score": 84.00000000000001,
+        "return_30d_pct": -26.62669953458331,
+        "sol_return_30d_pct": -30.126171512282006,
+        "excess_return_pp": 3.499471977698697,
+        "mc_fdv": 1,
+        "history_days": 1096,
+        "score": 95,
+        "peer_category": "Meme",
+        "peer_count": 20,
+        "peer_median_market_cap_usd": 151966857.5,
+        "peer_median_return_30d_pct": -27.92655,
+        "coin_rank_in_category": 14
+      }
+    },
+    {
+      "id": "E7",
+      "source": "coingecko",
+      "endpoint": "/coins/markets?vs_currency=usd&category=meme-token&order=market_cap_desc&per_page=50&page=1&price_change_percentage=30d",
+      "fetchedAt": "2026-12-12T14:53:17.838Z",
+      "data": {
+        "category_id": "meme-token",
+        "category_name": "Meme",
+        "listed": 50,
+        "coin_rank_in_category": 14,
+        "peers": [
+          {
+            "id": "dogecoin",
+            "symbol": "doge",
+            "market_cap": 7557413911,
+            "price_change_percentage_30d": -27.9632
+          },
+          {
+            "id": "shiba-inu",
+            "symbol": "shib",
+            "market_cap": 1918728963,
+            "price_change_percentage_30d": -24.5949
+          },
+          {
+            "id": "pepe",
+            "symbol": "pepe",
+            "market_cap": 1523636634,
+            "price_change_percentage_30d": -18.2405
+          },
+          {
+            "id": "memecore",
+            "symbol": "m",
+            "market_cap": 1273792346,
+            "price_change_percentage_30d": -29.5022
+          },
+          {
+            "id": "bianrensheng",
+            "symbol": "币安人生",
+            "market_cap": 477203818,
+            "price_change_percentage_30d": -1.7004
+          },
+          {
+            "id": "ape-and-pepe",
+            "symbol": "apepe",
+            "market_cap": 311623676,
+            "price_change_percentage_30d": 20.3322
+          },
+          {
+            "id": "official-trump",
+            "symbol": "trump",
+            "market_cap": 240070101,
+            "price_change_percentage_30d": -33.514
+          },
+          {
+            "id": "spx6900",
+            "symbol": "spx",
+            "market_cap": 220250208,
+            "price_change_percentage_30d": -32.1985
+          },
+          {
+            "id": "pudgy-penguins",
+            "symbol": "pengu",
+            "market_cap": 201218111,
+            "price_change_percentage_30d": -47.6406
+          },
+          {
+            "id": "bonk",
+            "symbol": "bonk",
+            "market_cap": 166980893,
+            "price_change_percentage_30d": -28.3144
+          },
+          {
+            "id": "floki",
+            "symbol": "floki",
+            "market_cap": 136952822,
+            "price_change_percentage_30d": -30.3877
+          },
+          {
+            "id": "binance-peg-dogecoin",
+            "symbol": "doge",
+            "market_cap": 123087345,
+            "price_change_percentage_30d": -27.8899
+          },
+          {
+            "id": "coco-2",
+            "symbol": "coco",
+            "market_cap": 114382072,
+            "price_change_percentage_30d": -18.124
+          },
+          {
+            "id": "yzy",
+            "symbol": "yzy",
+            "market_cap": 87928334,
+            "price_change_percentage_30d": 2.187
+          },
+          {
+            "id": "build-on",
+            "symbol": "b",
+            "market_cap": 81623264,
+            "price_change_percentage_30d": -26.2974
+          },
+          {
+            "id": "useless-3",
+            "symbol": "useless",
+            "market_cap": 76028230,
+            "price_change_percentage_30d": -37.8853
+          },
+          {
+            "id": "non-playable-coin",
+            "symbol": "npc",
+            "market_cap": 66912954,
+            "price_change_percentage_30d": -36.8106
+          },
+          {
+            "id": "dog-go-to-the-moon-rune",
+            "symbol": "dog",
+            "market_cap": 60982116,
+            "price_change_percentage_30d": -15.3777
+          },
+          {
+            "id": "cheems-token",
+            "symbol": "cheems",
+            "market_cap": 58413869,
+            "price_change_percentage_30d": -22.0542
+          },
+          {
+            "id": "fartcoin",
+            "symbol": "fartcoin",
+            "market_cap": 54794959,
+            "price_change_percentage_30d": -50.2717
+          }
+        ]
+      }
+    }
+  ],
+  "trace": [
+    {
+      "agent": "code",
+      "kind": "info",
+      "name": "mode",
+      "detail": "agentic (gemini-3.5-flash)",
+      "ok": true
+    },
+    {
+      "agent": "code",
+      "kind": "tool",
+      "name": "get_coin",
+      "detail": "id=dogwifcoin",
+      "evidenceId": "E1",
+      "ok": true,
+      "ms": 500
+    },
+    {
+      "agent": "code",
+      "kind": "info",
+      "name": "resolve",
+      "detail": "exact coin id dogwifcoin",
+      "ok": true
+    },
+    {
+      "agent": "code",
+      "kind": "info",
+      "name": "deterministic fallback",
+      "detail": "A1: gemini-3.5-flash: http 429; gemini-3-flash-preview: http 429; gemini-3.5-flash-lite: http 429; finishing deterministically",
+      "ok": false
+    },
+    {
+      "agent": "code",
+      "kind": "tool",
+      "name": "get_market_chart",
+      "detail": "id=solana points=2439",
+      "evidenceId": "E2",
+      "ok": true,
+      "ms": 9
+    },
+    {
+      "agent": "code",
+      "kind": "tool",
+      "name": "read_solana_mint",
+      "detail": "mint=EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "evidenceId": "E3",
+      "ok": true,
+      "ms": 64
+    },
+    {
+      "agent": "code",
+      "kind": "tool",
+      "name": "get_market_chart",
+      "detail": "id=dogwifcoin points=1097",
+      "evidenceId": "E4",
+      "ok": true,
+      "ms": 465
+    },
+    {
+      "agent": "code",
+      "kind": "tool",
+      "name": "get_onchain_token",
+      "detail": "mint=EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "evidenceId": "E5",
+      "ok": true,
+      "ms": 478
+    },
+    {
+      "agent": "code",
+      "kind": "tool",
+      "name": "get_pools",
+      "detail": "mint=EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm pools=20",
+      "evidenceId": "E6",
+      "ok": true,
+      "ms": 569
+    },
+    {
+      "agent": "code",
+      "kind": "info",
+      "name": "score",
+      "detail": "SAW mean 95, rating Healthy",
+      "ok": true
+    },
+    {
+      "agent": "code",
+      "kind": "tool",
+      "name": "get_category_peers",
+      "detail": "category=meme-token peers=20",
+      "evidenceId": "E7",
+      "ok": true,
+      "ms": 0
+    }
+  ],
+  "hash": "2229ff23236fb129ebb1ac292406f2c1151264728e85b72266730e7bb53864dc",
+  "attribution": "Data by CoinGecko",
+  "durationMs": 1369
+}
+```
+
+</details>
+
+### MOONCAT (mint): Risky 30.0, agentic mode
+
+HTTP 200, wall time 13.7 s
+
+<details>
+<summary>Open the complete response</summary>
+
+```json
+{
+  "version": "keelscore/v1",
+  "mode": "agentic",
+  "agentsRun": [
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "query": "HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+  "asOf": "2026-12-12T09:51:13.987Z",
+  "coin": {
+    "coinId": null,
+    "mint": "HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+    "name": "MOONCAT",
+    "symbol": "MOONCAT",
+    "image": "https://assets.geckoterminal.com/8xe85ub5rkyoua8stvci080tz52d",
+    "categories": [],
+    "priceUsd": null,
+    "marketCapUsd": null
+  },
+  "indicators": [
+    {
+      "id": "D1a",
+      "dimension": "Market",
+      "name": "Liquidity depth",
+      "value": 68009.9714,
+      "display": "$68.01K",
+      "score": 0,
+      "rule": "100 if pool reserves >= $1,000,000; 50 if >= $100,000; 0 below (got 0)",
+      "evidenceIds": [
+        "E4",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "The liquidity depth of $68,009.97 is below the $100,000 threshold required for a higher safety score (E4, E-calc)."
+    },
+    {
+      "id": "D1b",
+      "dimension": "Market",
+      "name": "Turnover (24h volume / market cap)",
+      "value": null,
+      "display": "data not available",
+      "score": 0,
+      "rule": "data not available, scored 0",
+      "evidenceIds": [],
+      "available": false,
+      "reason": "data not available; scored 0."
+    },
+    {
+      "id": "D1c",
+      "dimension": "Market",
+      "name": "Investor attention (watchlist users)",
+      "value": null,
+      "display": "data not available",
+      "score": 0,
+      "rule": "data not available, scored 0",
+      "evidenceIds": [],
+      "available": false,
+      "reason": "data not available; scored 0."
+    },
+    {
+      "id": "D2a",
+      "dimension": "Onchain safety",
+      "name": "Mint authority revoked",
+      "value": "revoked",
+      "display": "revoked",
+      "score": 100,
+      "rule": "100 if revoked (null, or moved to an address no one can sign for); 0 if set, which is a knockout (rating Risky) (got 100)",
+      "evidenceIds": [
+        "E3",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "The mint authority is revoked, which prevents the creation of new tokens and protects against supply inflation (E3, E-calc)."
+    },
+    {
+      "id": "D2b",
+      "dimension": "Onchain safety",
+      "name": "Freeze authority revoked",
+      "value": "revoked",
+      "display": "revoked",
+      "score": 100,
+      "rule": "100 if revoked (null, or moved to an address no one can sign for); 0 if set, which is a knockout (rating Risky) (got 100)",
+      "evidenceIds": [
+        "E3",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "The freeze authority is revoked, ensuring that holders cannot have their assets locked by the contract creator (E3, E-calc)."
+    },
+    {
+      "id": "D2c",
+      "dimension": "Onchain safety",
+      "name": "Top-10 holder share",
+      "value": 34.5991,
+      "display": "34.60%",
+      "score": 50,
+      "rule": "100 if <= 30%; 50 if <= 50%; 0 above 50% (got 50)",
+      "evidenceIds": [
+        "E1",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "The top 10 holders control 34.60% of the supply, indicating a moderate concentration of ownership (E1, E-calc)."
+    },
+    {
+      "id": "D2d",
+      "dimension": "Onchain safety",
+      "name": "GeckoTerminal trust score",
+      "value": 58.44155844155844,
+      "display": "58.4",
+      "score": 50,
+      "rule": "100 if >= 70; 50 if >= 40; 0 below (got 50)",
+      "evidenceIds": [
+        "E1",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "The GeckoTerminal trust score of 58.4 reflects a moderate level of community and technical reliability (E1, E-calc)."
+    },
+    {
+      "id": "D3a",
+      "dimension": "Performance",
+      "name": "30-day return vs SOL",
+      "value": null,
+      "display": "data not available",
+      "score": 0,
+      "rule": "data not available, scored 0",
+      "evidenceIds": [
+        "E2"
+      ],
+      "available": false,
+      "reason": "data not available; scored 0."
+    },
+    {
+      "id": "D3b",
+      "dimension": "Tokenomics",
+      "name": "Market cap / FDV",
+      "value": null,
+      "display": "data not available",
+      "score": 0,
+      "rule": "data not available, scored 0",
+      "evidenceIds": [],
+      "available": false,
+      "reason": "data not available; scored 0."
+    },
+    {
+      "id": "D3c",
+      "dimension": "Resilience",
+      "name": "Days of price history",
+      "value": null,
+      "display": "data not available",
+      "score": 0,
+      "rule": "data not available, scored 0",
+      "evidenceIds": [],
+      "available": false,
+      "reason": "data not available; scored 0."
+    }
+  ],
+  "score": 30,
+  "outlook": "Risky",
+  "knockout": false,
+  "findings": [
+    {
+      "text": "The coin has a Keelscore of 30, which indicates its overall health and safety rating according to the platform's internal metrics.",
+      "evidenceIds": [
+        "E-calc"
+      ]
+    },
+    {
+      "text": "The top 10 holders control 34.5991% of the supply, reflecting the level of token concentration among the largest addresses.",
+      "evidenceIds": [
+        "E-calc"
+      ]
+    },
+    {
+      "text": "The asset maintains a liquidity level of 68009.9714 USD, representing the available depth for trading.",
+      "evidenceIds": [
+        "E-calc"
+      ]
+    }
+  ],
+  "counterArgument": "Despite the low liquidity and missing historical data, the token has successfully mitigated the most severe rug-pull risks by revoking both mint and freeze authorities (E3). Furthermore, the top-10 holder concentration of 34.60% is relatively healthy for a low-liquidity asset, suggesting that the supply is not overwhelmingly dominated by a single entity compared to many peer tokens (E1).",
+  "selfChecks": [
+    "Verify the current liquidity depth on GeckoTerminal to ensure it has not dropped below $68,009.97.",
+    "Check the 'Holders' tab on a Solana block explorer to confirm the top 10 share remains near 34.60%.",
+    "Confirm on Solscan that the Mint Authority and Freeze Authority fields are still set to 'None'.",
+    "Monitor the 24h volume to see if it begins to exceed the total liquidity, which could indicate wash trading."
+  ],
+  "rejected": [
+    {
+      "agent": "A2",
+      "text": "The coin achieved a GT score of 58.44155844155844, a component of its technical evaluation.",
+      "why": "numbers not found in cited evidence: 58.44155844155844"
+    }
+  ],
+  "crossChecks": [
+    {
+      "name": "mint authority: CoinGecko vs Solana RPC",
+      "ok": true,
+      "detail": "CoinGecko reports null, Solana RPC reports null (revoked)"
+    },
+    {
+      "name": "freeze authority: CoinGecko vs Solana RPC",
+      "ok": true,
+      "detail": "CoinGecko reports null, Solana RPC reports null (revoked)"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH/info",
+      "fetchedAt": "2026-12-12T09:51:14.434Z",
+      "data": {
+        "address": "HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+        "name": "MOONCAT",
+        "symbol": "MOONCAT",
+        "coingecko_coin_id": null,
+        "gt_score": 58.44155844155844,
+        "gt_score_details": {
+          "pool": 25.714,
+          "transaction": 80,
+          "creation": 0,
+          "info": 60,
+          "holders": 78.75
+        },
+        "mint_authority": null,
+        "freeze_authority": null,
+        "holders": {
+          "count": 3269,
+          "distribution_percentage": {
+            "top_10": "34.5991",
+            "11_20": "13.1042",
+            "21_40": "13.5644",
+            "rest": "38.7323"
+          },
+          "last_updated": "2026-12-12T09:50:33Z"
+        },
+        "categories": [
+          "Urban Dictionary"
+        ],
+        "image_url": "https://assets.geckoterminal.com/8xe85ub5rkyoua8stvci080tz52d"
+      }
+    },
+    {
+      "id": "E2",
+      "source": "coingecko",
+      "endpoint": "/coins/solana/market_chart?vs_currency=usd&days=max&interval=daily",
+      "fetchedAt": "2026-12-12T09:51:15.912Z",
+      "data": {
+        "length": 2439,
+        "first": [
+          1586476800000,
+          0.7437452104269077
+        ],
+        "at30": [
+          1794441600000,
+          83.24287362653438
+        ],
+        "last": [
+          1797068990000,
+          57.72157408360141
+        ],
+        "note": "trimmed to the points used: first, the last point at or before 30 days ago, and last; length = original number of daily points"
+      }
+    },
+    {
+      "id": "E3",
+      "source": "solana-rpc",
+      "endpoint": "getAccountInfo(HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH, jsonParsed)",
+      "fetchedAt": "2026-12-12T09:51:16.104Z",
+      "data": {
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "supply": "982793335242676",
+        "decimals": 6,
+        "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+      }
+    },
+    {
+      "id": "E4",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH/pools",
+      "fetchedAt": "2026-12-12T09:51:16.321Z",
+      "data": {
+        "count": 20,
+        "pools": [
+          {
+            "address": "1EZ9JtLTgvYYSqkYsmT2ai5EWrd4Ua7Ea7ADy2nN3PH",
+            "name": "MOONCAT / WBTC",
+            "dex": "pumpswap",
+            "reserve_in_usd": 38145.8707,
+            "pool_created_at": "2026-12-11T01:02:09Z"
+          },
+          {
+            "address": "AcRh3NSzDaSbEKbN5J47AaEN65UK5TCrchy1ioztKdMs",
+            "name": "MOONCAT / SOL",
+            "dex": "meteora",
+            "reserve_in_usd": 624.4413,
+            "pool_created_at": "2026-12-11T01:26:47Z"
+          },
+          {
+            "address": "9UHocp4pUd4RyoBUgtyP2PYFbFM59F3EAR1yor23moqt",
+            "name": "MOONCAT / USDC",
+            "dex": "meteora-dlmm-pro",
+            "reserve_in_usd": 1491.267,
+            "pool_created_at": "2026-12-11T02:03:42Z"
+          },
+          {
+            "address": "HNusqaRaJrvPA1Z7pzC6Rqjo3HTBzby1dBbdiJ1W8A3R",
+            "name": "MOONCAT / SOL",
+            "dex": "meteora-dlmm-pro",
+            "reserve_in_usd": 769.1667,
+            "pool_created_at": "2026-12-11T01:06:12Z"
+          },
+          {
+            "address": "D2pUwfp6SMcGxaSbaHrWzbsCPakJNvF2ABZzqH4gWk9H",
+            "name": "MOONCAT / SOL",
+            "dex": "meteora",
+            "reserve_in_usd": 848.8152,
+            "pool_created_at": "2026-12-11T01:05:32Z"
+          },
+          {
+            "address": "2WLeDGv9Huj37agDc33hZ9iXWFPsXR8H3HFTsKF9Ykq6",
+            "name": "MOONCAT / SOL",
+            "dex": "orca",
+            "reserve_in_usd": 141.7998,
+            "pool_created_at": "2026-12-11T08:22:03Z"
+          },
+          {
+            "address": "6BdsRuNRc7q8bDk6bRUFY1gJYmJHq5vkZPrxWDF18JKz",
+            "name": "MOONCAT / USDC",
+            "dex": "meteora-dlmm-pro",
+            "reserve_in_usd": 366.7827,
+            "pool_created_at": "2026-12-11T02:42:39Z"
+          },
+          {
+            "address": "3NnDFtxhNRka6kcrg1vKsk4Q11XQt3WvZ8oQoNL7gNRb",
+            "name": "moondog / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 834.5617,
+            "pool_created_at": "2026-12-11T01:18:26Z"
+          },
+          {
+            "address": "5GRKDrSzQChUJteyGCR3GpiLxotysR6WMpaJDUmJRAH3",
+            "name": "MOONCAT / SOL",
+            "dex": "meteora",
+            "reserve_in_usd": 203.1528,
+            "pool_created_at": "2026-12-11T01:31:08Z"
+          },
+          {
+            "address": "3teFm2TtZfuEuSAuiwhohdSyHdEja2kgFFz1NbL9Vdi6",
+            "name": "PEPE / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 1174.6751,
+            "pool_created_at": "2026-12-11T01:15:27Z"
+          },
+          {
+            "address": "8B5vAj5TgNR2n6Disk5NKwxLUapTtgX5ba9SPJ5z7qfo",
+            "name": "MOONDOG / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 517.8316,
+            "pool_created_at": "2026-12-11T01:28:37Z"
+          },
+          {
+            "address": "3yqSgz2TCv3rX6FXoesMq4gkTiEweG86z7KWHVpm8jTW",
+            "name": "ABTC / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 991.1037,
+            "pool_created_at": "2026-12-11T01:43:19Z"
+          },
+          {
+            "address": "3UEm5U2x9FDuDiPeSqYGKxApQdyxuXxXvyjHHeZMpddm",
+            "name": "MOONPEPE / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 2512.0919,
+            "pool_created_at": "2026-12-11T01:10:06Z"
+          },
+          {
+            "address": "Aho3JvoJoEfmB9HdwUkbuaWLYUmypJsqsFmQDRxAc1CV",
+            "name": "PEPE / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 960.5557,
+            "pool_created_at": "2026-12-11T01:18:29Z"
+          },
+          {
+            "address": "9rx3QTYeaMtPxETVWWtT3N6zgX4dTjwYCPrvSWjVHQsu",
+            "name": "PEPE / MOONCAT",
+            "dex": "meteora-damm-v2",
+            "reserve_in_usd": 0.648,
+            "pool_created_at": "2026-12-11T06:22:19Z"
+          },
+          {
+            "address": "FY1UZv8B9vEmkyZ8BQczFoV88gDAdtRU1erA9BdRFtE3",
+            "name": "MOONCUPSEY / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 5123.5299,
+            "pool_created_at": "2026-12-11T01:09:54Z"
+          },
+          {
+            "address": "4BHnREe2Q2JqS7uCNTyvSrZh9qJGYh7aVsvbZ2Wyo4Yw",
+            "name": "MI / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 3826.5067,
+            "pool_created_at": "2026-12-11T01:10:44Z"
+          },
+          {
+            "address": "CrbisEYYXaYpgAGPkaBbFsiocJjMRNxdESNghitfeHh2",
+            "name": "MOONDOG / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 3245.0136,
+            "pool_created_at": "2026-12-11T01:09:41Z"
+          },
+          {
+            "address": "5rJF3p4eN4jxrvaMynPpvDhCf26B81Roxfv6MwBJrHUg",
+            "name": "MOONDOG / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 3197.438,
+            "pool_created_at": "2026-12-11T01:20:46Z"
+          },
+          {
+            "address": "C7dQWAptBWfftaiNPQCBQcnk8TXFz6ZSEqk3tF4SoyFq",
+            "name": "pepecoin / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 3034.7193,
+            "pool_created_at": "2026-12-11T01:58:22Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E-calc",
+      "source": "computed",
+      "endpoint": "computed:indicators",
+      "fetchedAt": "2026-12-12T09:51:20.886Z",
+      "data": {
+        "note": "values computed by code from the cited evidence",
+        "liquidity_usd": 68009.9714,
+        "top10_pct": 34.5991,
+        "gt_score": 58.44155844155844,
+        "score": 30
+      }
+    }
+  ],
+  "trace": [
+    {
+      "agent": "code",
+      "kind": "info",
+      "name": "mode",
+      "detail": "agentic (gemini-3.5-flash)",
+      "ok": true
+    },
+    {
+      "agent": "code",
+      "kind": "tool",
+      "name": "get_onchain_token",
+      "detail": "mint=HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+      "evidenceId": "E1",
+      "ok": true,
+      "ms": 447
+    },
+    {
+      "agent": "code",
+      "kind": "info",
+      "name": "resolve",
+      "detail": "mint has no CoinGecko coin id; onchain data only",
+      "ok": true
+    },
+    {
+      "agent": "A1",
+      "kind": "llm",
+      "name": "step 1",
+      "ok": true,
+      "ms": 1474,
+      "detail": "gemini-3-flash-preview · calls: get_market_chart, get_pools, read_solana_mint"
+    },
+    {
+      "agent": "A1",
+      "kind": "tool",
+      "name": "get_market_chart",
+      "detail": "id=solana points=2439",
+      "evidenceId": "E2",
+      "ok": true,
+      "ms": 4
+    },
+    {
+      "agent": "A1",
+      "kind": "tool",
+      "name": "read_solana_mint",
+      "detail": "mint=HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+      "evidenceId": "E3",
+      "ok": true,
+      "ms": 195
+    },
+    {
+      "agent": "A1",
+      "kind": "tool",
+      "name": "get_pools",
+      "detail": "mint=HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH pools=20",
+      "evidenceId": "E4",
+      "ok": true,
+      "ms": 413
+    },
+    {
+      "agent": "A1",
+      "kind": "llm",
+      "name": "step 2",
+      "ok": true,
+      "ms": 4565,
+      "detail": "gemini-3-flash-preview · answer (58 chars)"
+    },
+    {
+      "agent": "A1",
+      "kind": "gate",
+      "name": "inputs complete",
+      "detail": "all indicator inputs present",
+      "ok": true
+    },
+    {
+      "agent": "code",
+      "kind": "info",
+      "name": "score",
+      "detail": "SAW mean 30, rating Risky",
+      "ok": true
+    },
+    {
+      "agent": "A2",
+      "kind": "llm",
+      "name": "step 1",
+      "ok": true,
+      "ms": 1073,
+      "detail": "gemini-3-flash-preview · calls: get_category_peers"
+    },
+    {
+      "agent": "A2",
+      "kind": "tool",
+      "name": "get_category_peers",
+      "detail": "no category",
+      "ok": false,
+      "ms": 0
+    },
+    {
+      "agent": "A2",
+      "kind": "llm",
+      "name": "step 2",
+      "ok": true,
+      "ms": 1949,
+      "detail": "gemini-3-flash-preview · answer (608 chars)"
+    },
+    {
+      "agent": "A2",
+      "kind": "gate",
+      "name": "number gate",
+      "detail": "accepted (1 numbers checked)",
+      "ok": true
+    },
+    {
+      "agent": "A2",
+      "kind": "gate",
+      "name": "number gate",
+      "detail": "accepted (1 numbers checked)",
+      "ok": true
+    },
+    {
+      "agent": "A2",
+      "kind": "gate",
+      "name": "number gate",
+      "detail": "accepted (1 numbers checked)",
+      "ok": true
+    },
+    {
+      "agent": "A2",
+      "kind": "gate",
+      "name": "number gate",
+      "detail": "rejected: numbers not found in cited evidence: 58.44155844155844",
+      "ok": false
+    },
+    {
+      "agent": "A3",
+      "kind": "llm",
+      "name": "step 1",
+      "ok": true,
+      "ms": 3739,
+      "detail": "gemini-3-flash-preview · answer (2175 chars)"
+    },
+    {
+      "agent": "A3",
+      "kind": "gate",
+      "name": "number gate",
+      "detail": "accepted (2 numbers checked)",
+      "ok": true
+    },
+    {
+      "agent": "A3",
+      "kind": "gate",
+      "name": "number gate",
+      "detail": "accepted (0 numbers checked)",
+      "ok": true
+    },
+    {
+      "agent": "A3",
+      "kind": "gate",
+      "name": "number gate",
+      "detail": "accepted (0 numbers checked)",
+      "ok": true
+    },
+    {
+      "agent": "A3",
+      "kind": "gate",
+      "name": "number gate",
+      "detail": "accepted (1 numbers checked)",
+      "ok": true
+    },
+    {
+      "agent": "A3",
+      "kind": "gate",
+      "name": "number gate",
+      "detail": "accepted (1 numbers checked)",
+      "ok": true
+    },
+    {
+      "agent": "A3",
+      "kind": "gate",
+      "name": "number gate",
+      "detail": "accepted (1 numbers checked)",
+      "ok": true
+    }
+  ],
+  "hash": "265c452d1897697b6b5bf5838f016ea3087f9ad18635c1d62059fc163c3a9bbc",
+  "attribution": "Data by CoinGecko",
+  "model": "gemini-3.5-flash",
+  "durationMs": 13662
+}
+```
+
+</details>
+
+### MOONCAT (mint): Risky 30.0, partial mode (same score as agentic)
+
+HTTP 200, wall time 2.7 s
+
+<details>
+<summary>Open the complete response</summary>
+
+```json
+{
+  "version": "keelscore/v1",
+  "mode": "partial",
+  "agentsRun": [
+    "A1"
+  ],
+  "query": "HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+  "asOf": "2026-12-12T14:53:13.817Z",
+  "coin": {
+    "coinId": null,
+    "mint": "HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+    "name": "MOONCAT",
+    "symbol": "MOONCAT",
+    "image": "https://assets.geckoterminal.com/8xe85ub5rkyoua8stvci080tz52d",
+    "categories": [],
+    "priceUsd": null,
+    "marketCapUsd": null
+  },
+  "indicators": [
+    {
+      "id": "D1a",
+      "dimension": "Market",
+      "name": "Liquidity depth",
+      "value": 68492.91819999999,
+      "display": "$68.49K",
+      "score": 0,
+      "rule": "100 if pool reserves >= $1,000,000; 50 if >= $100,000; 0 below (got 0)",
+      "evidenceIds": [
+        "E4",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Liquidity depth is $68.49K, which scores 0 under the rule \"100 if pool reserves >= $1,000,000; 50 if >= $100,000; 0 below\" (E4, E-calc)."
+    },
+    {
+      "id": "D1b",
+      "dimension": "Market",
+      "name": "Turnover (24h volume / market cap)",
+      "value": null,
+      "display": "data not available",
+      "score": 0,
+      "rule": "data not available, scored 0",
+      "evidenceIds": [],
+      "available": false,
+      "reason": "data not available; scored 0."
+    },
+    {
+      "id": "D1c",
+      "dimension": "Market",
+      "name": "Investor attention (watchlist users)",
+      "value": null,
+      "display": "data not available",
+      "score": 0,
+      "rule": "data not available, scored 0",
+      "evidenceIds": [],
+      "available": false,
+      "reason": "data not available; scored 0."
+    },
+    {
+      "id": "D2a",
+      "dimension": "Onchain safety",
+      "name": "Mint authority revoked",
+      "value": "revoked",
+      "display": "revoked",
+      "score": 100,
+      "rule": "100 if revoked (null, or moved to an address no one can sign for); 0 if set, which is a knockout (rating Risky) (got 100)",
+      "evidenceIds": [
+        "E3",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Mint authority revoked is revoked, which scores 100 under the rule \"100 if revoked (null, or moved to an address no one can sign for); 0 if set, which is a knockout (rating Risky)\" (E3, E-calc)."
+    },
+    {
+      "id": "D2b",
+      "dimension": "Onchain safety",
+      "name": "Freeze authority revoked",
+      "value": "revoked",
+      "display": "revoked",
+      "score": 100,
+      "rule": "100 if revoked (null, or moved to an address no one can sign for); 0 if set, which is a knockout (rating Risky) (got 100)",
+      "evidenceIds": [
+        "E3",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Freeze authority revoked is revoked, which scores 100 under the rule \"100 if revoked (null, or moved to an address no one can sign for); 0 if set, which is a knockout (rating Risky)\" (E3, E-calc)."
+    },
+    {
+      "id": "D2c",
+      "dimension": "Onchain safety",
+      "name": "Top-10 holder share",
+      "value": 35.7199,
+      "display": "35.72%",
+      "score": 50,
+      "rule": "100 if <= 30%; 50 if <= 50%; 0 above 50% (got 50)",
+      "evidenceIds": [
+        "E1",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "Top-10 holder share is 35.72%, which scores 50 under the rule \"100 if <= 30%; 50 if <= 50%; 0 above 50%\" (E1, E-calc)."
+    },
+    {
+      "id": "D2d",
+      "dimension": "Onchain safety",
+      "name": "GeckoTerminal trust score",
+      "value": 58.44155844155844,
+      "display": "58.4",
+      "score": 50,
+      "rule": "100 if >= 70; 50 if >= 40; 0 below (got 50)",
+      "evidenceIds": [
+        "E1",
+        "E-calc"
+      ],
+      "available": true,
+      "reason": "GeckoTerminal trust score is 58.4, which scores 50 under the rule \"100 if >= 70; 50 if >= 40; 0 below\" (E1, E-calc)."
+    },
+    {
+      "id": "D3a",
+      "dimension": "Performance",
+      "name": "30-day return vs SOL",
+      "value": null,
+      "display": "data not available",
+      "score": 0,
+      "rule": "data not available, scored 0",
+      "evidenceIds": [
+        "E2"
+      ],
+      "available": false,
+      "reason": "data not available; scored 0."
+    },
+    {
+      "id": "D3b",
+      "dimension": "Tokenomics",
+      "name": "Market cap / FDV",
+      "value": null,
+      "display": "data not available",
+      "score": 0,
+      "rule": "data not available, scored 0",
+      "evidenceIds": [],
+      "available": false,
+      "reason": "data not available; scored 0."
+    },
+    {
+      "id": "D3c",
+      "dimension": "Resilience",
+      "name": "Days of price history",
+      "value": null,
+      "display": "data not available",
+      "score": 0,
+      "rule": "data not available, scored 0",
+      "evidenceIds": [],
+      "available": false,
+      "reason": "data not available; scored 0."
+    }
+  ],
+  "score": 30,
+  "outlook": "Risky",
+  "knockout": false,
+  "findings": [
+    {
+      "text": "Its Solana pools hold $68.49K in reserves in total.",
+      "evidenceIds": [
+        "E4",
+        "E-calc"
+      ]
+    },
+    {
+      "text": "The ten largest holders own 35.72% of the supply.",
+      "evidenceIds": [
+        "E1",
+        "E-calc"
+      ]
+    }
+  ],
+  "counterArgument": "The score of 30 may understate the coin: it scores 100 on D2a mint authority revoked, D2b freeze authority revoked, and indicators marked unavailable count as 0, which pulls the mean down even when the missing data says nothing bad. Its weak points are D1a liquidity depth, D1b turnover (24h volume / market cap), D1c investor attention (watchlist users), D3a 30-day return vs sol, D3b market cap / fdv, D3c days of price history.",
+  "selfChecks": [
+    "Open the mint on a block explorer (https://explorer.solana.com/address/HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH) and confirm the mint and freeze authority yourself.",
+    "Look at the pools on GeckoTerminal (https://www.geckoterminal.com/solana/tokens/HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH) to see where liquidity sits and whether it is locked.",
+    "Check the top holders list for exchange wallets versus team or unknown wallets before trusting the concentration figure."
+  ],
+  "rejected": [],
+  "crossChecks": [
+    {
+      "name": "mint authority: CoinGecko vs Solana RPC",
+      "ok": true,
+      "detail": "CoinGecko reports null, Solana RPC reports null (revoked)"
+    },
+    {
+      "name": "freeze authority: CoinGecko vs Solana RPC",
+      "ok": true,
+      "detail": "CoinGecko reports null, Solana RPC reports null (revoked)"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH/info",
+      "fetchedAt": "2026-12-12T14:53:14.205Z",
+      "data": {
+        "address": "HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+        "name": "MOONCAT",
+        "symbol": "MOONCAT",
+        "coingecko_coin_id": null,
+        "gt_score": 58.44155844155844,
+        "gt_score_details": {
+          "pool": 25.714,
+          "transaction": 80,
+          "creation": 0,
+          "info": 60,
+          "holders": 78.75
+        },
+        "mint_authority": null,
+        "freeze_authority": null,
+        "holders": {
+          "count": 3202,
+          "distribution_percentage": {
+            "top_10": "35.7199",
+            "11_20": "12.8687",
+            "21_40": "14.216",
+            "rest": "37.1954"
+          },
+          "last_updated": "2026-12-12T14:51:58Z"
+        },
+        "categories": [
+          "Urban Dictionary"
+        ],
+        "image_url": "https://assets.geckoterminal.com/8xe85ub5rkyoua8stvci080tz52d"
+      }
+    },
+    {
+      "id": "E2",
+      "source": "coingecko",
+      "endpoint": "/coins/solana/market_chart?vs_currency=usd&days=max&interval=daily",
+      "fetchedAt": "2026-12-12T14:53:14.985Z",
+      "data": {
+        "length": 2439,
+        "first": [
+          1586476800000,
+          0.7437452104269077
+        ],
+        "at30": [
+          1794441600000,
+          83.24287362653438
+        ],
+        "last": [
+          1797087090000,
+          58.164982746052466
+        ],
+        "note": "trimmed to the points used: first, the last point at or before 30 days ago, and last; length = original number of daily points"
+      }
+    },
+    {
+      "id": "E3",
+      "source": "solana-rpc",
+      "endpoint": "getAccountInfo(HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH, jsonParsed)",
+      "fetchedAt": "2026-12-12T14:53:15.039Z",
+      "data": {
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "supply": "982792552584295",
+        "decimals": 6,
+        "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+      }
+    },
+    {
+      "id": "E4",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH/pools",
+      "fetchedAt": "2026-12-12T14:53:15.368Z",
+      "data": {
+        "count": 20,
+        "pools": [
+          {
+            "address": "1EZ9JtLTgvYYSqkYsmT2ai5EWrd4Ua7Ea7ADy2nN3PH",
+            "name": "MOONCAT / WBTC",
+            "dex": "pumpswap",
+            "reserve_in_usd": 38254.7838,
+            "pool_created_at": "2026-12-11T01:02:09Z"
+          },
+          {
+            "address": "9UHocp4pUd4RyoBUgtyP2PYFbFM59F3EAR1yor23moqt",
+            "name": "MOONCAT / USDC",
+            "dex": "meteora-dlmm-pro",
+            "reserve_in_usd": 1519.1857,
+            "pool_created_at": "2026-12-11T02:03:42Z"
+          },
+          {
+            "address": "AcRh3NSzDaSbEKbN5J47AaEN65UK5TCrchy1ioztKdMs",
+            "name": "MOONCAT / SOL",
+            "dex": "meteora",
+            "reserve_in_usd": 423.0422,
+            "pool_created_at": "2026-12-11T01:26:47Z"
+          },
+          {
+            "address": "D2pUwfp6SMcGxaSbaHrWzbsCPakJNvF2ABZzqH4gWk9H",
+            "name": "MOONCAT / SOL",
+            "dex": "meteora",
+            "reserve_in_usd": 1257.3117,
+            "pool_created_at": "2026-12-11T01:05:32Z"
+          },
+          {
+            "address": "HNusqaRaJrvPA1Z7pzC6Rqjo3HTBzby1dBbdiJ1W8A3R",
+            "name": "MOONCAT / SOL",
+            "dex": "meteora-dlmm-pro",
+            "reserve_in_usd": 646.1847,
+            "pool_created_at": "2026-12-11T01:06:12Z"
+          },
+          {
+            "address": "3NnDFtxhNRka6kcrg1vKsk4Q11XQt3WvZ8oQoNL7gNRb",
+            "name": "moondog / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 866.4814,
+            "pool_created_at": "2026-12-11T01:18:26Z"
+          },
+          {
+            "address": "6BdsRuNRc7q8bDk6bRUFY1gJYmJHq5vkZPrxWDF18JKz",
+            "name": "MOONCAT / USDC",
+            "dex": "meteora-dlmm-pro",
+            "reserve_in_usd": 55.3528,
+            "pool_created_at": "2026-12-11T02:42:39Z"
+          },
+          {
+            "address": "2WLeDGv9Huj37agDc33hZ9iXWFPsXR8H3HFTsKF9Ykq6",
+            "name": "MOONCAT / SOL",
+            "dex": "orca",
+            "reserve_in_usd": 142.9574,
+            "pool_created_at": "2026-12-11T08:22:03Z"
+          },
+          {
+            "address": "5GRKDrSzQChUJteyGCR3GpiLxotysR6WMpaJDUmJRAH3",
+            "name": "MOONCAT / SOL",
+            "dex": "meteora",
+            "reserve_in_usd": 204.9262,
+            "pool_created_at": "2026-12-11T01:31:08Z"
+          },
+          {
+            "address": "3teFm2TtZfuEuSAuiwhohdSyHdEja2kgFFz1NbL9Vdi6",
+            "name": "PEPE / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 1184.9294,
+            "pool_created_at": "2026-12-11T01:15:27Z"
+          },
+          {
+            "address": "3yqSgz2TCv3rX6FXoesMq4gkTiEweG86z7KWHVpm8jTW",
+            "name": "ABTC / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 999.7556,
+            "pool_created_at": "2026-12-11T01:43:19Z"
+          },
+          {
+            "address": "8B5vAj5TgNR2n6Disk5NKwxLUapTtgX5ba9SPJ5z7qfo",
+            "name": "MOONDOG / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 522.3521,
+            "pool_created_at": "2026-12-11T01:28:37Z"
+          },
+          {
+            "address": "Aho3JvoJoEfmB9HdwUkbuaWLYUmypJsqsFmQDRxAc1CV",
+            "name": "PEPE / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 968.3694,
+            "pool_created_at": "2026-12-11T01:18:29Z"
+          },
+          {
+            "address": "9rx3QTYeaMtPxETVWWtT3N6zgX4dTjwYCPrvSWjVHQsu",
+            "name": "PEPE / MOONCAT",
+            "dex": "meteora-damm-v2",
+            "reserve_in_usd": 0.6297,
+            "pool_created_at": "2026-12-11T06:22:19Z"
+          },
+          {
+            "address": "FY1UZv8B9vEmkyZ8BQczFoV88gDAdtRU1erA9BdRFtE3",
+            "name": "MOONCUPSEY / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 5165.2076,
+            "pool_created_at": "2026-12-11T01:09:54Z"
+          },
+          {
+            "address": "4BHnREe2Q2JqS7uCNTyvSrZh9qJGYh7aVsvbZ2Wyo4Yw",
+            "name": "MI / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 3857.6337,
+            "pool_created_at": "2026-12-11T01:10:44Z"
+          },
+          {
+            "address": "CrbisEYYXaYpgAGPkaBbFsiocJjMRNxdESNghitfeHh2",
+            "name": "MOONDOG / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 3271.4104,
+            "pool_created_at": "2026-12-11T01:09:41Z"
+          },
+          {
+            "address": "5rJF3p4eN4jxrvaMynPpvDhCf26B81Roxfv6MwBJrHUg",
+            "name": "MOONDOG / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 3225.3501,
+            "pool_created_at": "2026-12-11T01:20:46Z"
+          },
+          {
+            "address": "C7dQWAptBWfftaiNPQCBQcnk8TXFz6ZSEqk3tF4SoyFq",
+            "name": "pepecoin / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 3061.211,
+            "pool_created_at": "2026-12-11T01:58:22Z"
+          },
+          {
+            "address": "52W5dTVvVJxQXjrWotPUe96ifXpNCiTXik8KEKVMzUZz",
+            "name": "MH / MOONCAT",
+            "dex": "pump-fun",
+            "reserve_in_usd": 2865.8433,
+            "pool_created_at": "2026-12-11T01:20:11Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E-calc",
+      "source": "computed",
+      "endpoint": "computed:indicators",
+      "fetchedAt": "2026-12-12T14:53:16.187Z",
+      "data": {
+        "note": "values computed by code from the cited evidence",
+        "liquidity_usd": 68492.91819999999,
+        "top10_pct": 35.7199,
+        "gt_score": 58.44155844155844,
+        "score": 30
+      }
+    }
+  ],
+  "trace": [
+    {
+      "agent": "code",
+      "kind": "info",
+      "name": "mode",
+      "detail": "agentic (gemini-3.5-flash)",
+      "ok": true
+    },
+    {
+      "agent": "code",
+      "kind": "tool",
+      "name": "get_onchain_token",
+      "detail": "mint=HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+      "evidenceId": "E1",
+      "ok": true,
+      "ms": 388
+    },
+    {
+      "agent": "code",
+      "kind": "info",
+      "name": "resolve",
+      "detail": "mint has no CoinGecko coin id; onchain data only",
+      "ok": true
+    },
+    {
+      "agent": "A1",
+      "kind": "llm",
+      "name": "step 1",
+      "ok": true,
+      "ms": 778,
+      "detail": "gemini-3.5-flash-lite · calls: get_market_chart, get_pools, read_solana_mint"
+    },
+    {
+      "agent": "A1",
+      "kind": "tool",
+      "name": "get_market_chart",
+      "detail": "id=solana points=2439",
+      "evidenceId": "E2",
+      "ok": true,
+      "ms": 2
+    },
+    {
+      "agent": "A1",
+      "kind": "tool",
+      "name": "read_solana_mint",
+      "detail": "mint=HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+      "evidenceId": "E3",
+      "ok": true,
+      "ms": 55
+    },
+    {
+      "agent": "A1",
+      "kind": "tool",
+      "name": "get_pools",
+      "detail": "mint=HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH pools=20",
+      "evidenceId": "E4",
+      "ok": true,
+      "ms": 385
+    },
+    {
+      "agent": "A1",
+      "kind": "llm",
+      "name": "step 2",
+      "ok": true,
+      "ms": 819,
+      "detail": "gemini-3.5-flash-lite · answer (49 chars)"
+    },
+    {
+      "agent": "A1",
+      "kind": "gate",
+      "name": "inputs complete",
+      "detail": "all indicator inputs present",
+      "ok": true
+    },
+    {
+      "agent": "code",
+      "kind": "info",
+      "name": "score",
+      "detail": "SAW mean 30, rating Risky",
+      "ok": true
+    },
+    {
+      "agent": "code",
+      "kind": "info",
+      "name": "deterministic fallback",
+      "detail": "A2: gemini-3.5-flash: http 429; gemini-3-flash-preview: http 429; gemini-3.5-flash-lite: http 429; finishing deterministically",
+      "ok": false
+    },
+    {
+      "agent": "code",
+      "kind": "tool",
+      "name": "get_category_peers",
+      "detail": "no category",
+      "ok": false,
+      "ms": 0
+    }
+  ],
+  "hash": "1b462f8fe41d08249a745d9e82e94ca55f6c560ae6c4c213711379d9f7d057ae",
+  "attribution": "Data by CoinGecko",
+  "model": "gemini-3.5-flash",
+  "durationMs": 2636
 }
 ```
 

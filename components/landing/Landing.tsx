@@ -20,7 +20,7 @@ export interface ProofPoint {
   p: number;
 }
 
-function SearchForm({ id, autoFocus = false }: { id: string; autoFocus?: boolean }) {
+export function SearchForm({ id, autoFocus = false }: { id: string; autoFocus?: boolean }) {
   const { t } = useApp();
   const router = useRouter();
   const [q, setQ] = useState("");
@@ -63,10 +63,9 @@ function HeroTitle({ text }: { text: string }) {
       {words.map((w, i) => {
         if (/^\s+$/.test(w)) return <span key={i}>{w}</span>;
         const delay = 120 + n++ * 90;
-        const em = /keel|lunas/i.test(w);
         return (
           <span key={i} className="word" style={{ animationDelay: `${delay}ms` }}>
-            {em ? <em>{w}</em> : w}
+            {w}
           </span>
         );
       })}
@@ -164,7 +163,6 @@ export function Landing({ proof }: { proof: ProofPoint[] }) {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="hero-bg" aria-hidden>
-          <div className="hero-grid" />
           <Sea />
         </div>
         <div className="wrap relative z-10 grid items-center gap-12 pb-28 pt-14 md:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-36">

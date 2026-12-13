@@ -24,7 +24,7 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-inter), ui-sans-serif, "Segoe UI", system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-jbmono), ui-monospace, "Cascadia Mono", Consolas, monospace;
   color-scheme: light;
 }
@@ -386,15 +386,6 @@ input[type="file"]::file-selector-button:hover {
   pointer-events: none;
   z-index: 0;
 }
-.hero-grid {
-  position: absolute;
-  inset: -2px;
-  background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 20%, transparent 75%);
-  opacity: 0.55;
-}
 .hero-sea {
   position: absolute;
   left: 0;
@@ -413,8 +404,7 @@ input[type="file"]::file-selector-button:hover {
 .hero-title .word {
   display: inline-block;
   opacity: 0;
-  transform: translateY(0.45em) rotate(2deg);
-  filter: blur(6px);
+  transform: translateY(0.45em);
   animation: wordIn 0.9s var(--ease-out) forwards;
 }
 .hero-title em {
@@ -426,13 +416,11 @@ input[type="file"]::file-selector-button:hover {
   position: relative;
   border-radius: 16px;
   padding: 1px;
-  background: linear-gradient(120deg, var(--rule), var(--rule-2), var(--rule));
-  transition: background 0.3s var(--ease-out);
+  background: var(--rule-2);
+  transition: background 0.2s var(--ease-out);
 }
 .search-shell:focus-within {
-  background: linear-gradient(120deg, var(--accent), var(--amber), var(--accent));
-  background-size: 200% 100%;
-  animation: shimmer 3s linear infinite;
+  background: var(--accent);
 }
 .search-inner {
   background: var(--surface);
@@ -904,9 +892,11 @@ pre.json {
   background: var(--rule);
 }
 .pipe-rail::after {
-  width: calc((100% - 2rem) * var(--pipe-frac, 0));
-  background: linear-gradient(90deg, var(--accent), var(--amber));
-  transition: width 0.8s var(--ease-out);
+  width: calc(100% - 2rem);
+  transform: scaleX(var(--pipe-frac, 0));
+  transform-origin: left center;
+  background: var(--accent);
+  transition: transform 0.8s var(--ease-out);
 }
 .pipe-rail > li {
   position: relative;
@@ -995,3 +985,5 @@ pre.json {
   background: #ffffff;
   border: 1px solid var(--rule);
 }
+
+[dir="rtl"] .pipe-rail::after { transform-origin: right center; }

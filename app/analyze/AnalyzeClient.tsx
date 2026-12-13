@@ -7,6 +7,7 @@ import type { Report } from "@/lib/types";
 import { useApp } from "@/components/Providers";
 import { Attribution } from "@/components/Header";
 import { ReportView } from "@/components/ReportView";
+import { SearchForm } from "@/components/landing/Landing";
 
 type Phase = { p: "running"; start: number } | { p: "done"; report: Report; ms: number } | { p: "error"; msg: string };
 
@@ -59,11 +60,17 @@ export function AnalyzeClient() {
 
   if (!q) {
     return (
-      <div className="wrap py-16">
-        <p>{t("no_query")}</p>
-        <Link href="/" className="underline-link mt-4 inline-block">
-          {t("nav_analyze")}
-        </Link>
+      <div className="wrap py-16 md:py-24">
+        <h1 className="serif text-3xl md:text-4xl">{t("no_query")}</h1>
+        <p className="mt-3 muted max-w-xl">{t("input_label")}</p>
+        <div className="mt-8">
+          <SearchForm id="q-empty" autoFocus />
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+          <span className="muted me-1">{t("examples")}:</span>
+          <Link href="/analyze?q=bonk" className="btn-ghost btn-sm mono">bonk</Link>
+          <Link href="/analyze?q=jupiter-exchange-solana" className="btn-ghost btn-sm mono">jupiter-exchange-solana</Link>
+        </div>
       </div>
     );
   }
