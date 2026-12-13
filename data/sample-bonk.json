@@ -1,0 +1,70 @@
+{
+ "note": "Snapshot of a real /api/analyze run, kept for the landing page card. The live page links to a fresh run.",
+ "query": "bonk",
+ "asOf": "2026-12-11T12:26:33.546Z",
+ "coin": {
+  "coinId": "bonk",
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "name": "Bonk",
+  "symbol": "BONK",
+  "image": "https://coin-images.coingecko.com/coins/images/28600/small/bonk.jpg?1696527587",
+  "priceUsd": 0.00000186,
+  "marketCapUsd": 163669448
+ },
+ "score": 80,
+ "outlook": "Healthy",
+ "knockout": false,
+ "hash": "e0857bb862e1628ca0bfe0846a3bcba775715bbde7812d08542be856c904fd89",
+ "indicators": [
+  {
+   "id": "D1a",
+   "score": 50,
+   "display": "$692.09K"
+  },
+  {
+   "id": "D1b",
+   "score": 100,
+   "display": "0.0835"
+  },
+  {
+   "id": "D1c",
+   "score": 100,
+   "display": "209,893"
+  },
+  {
+   "id": "D2a",
+   "score": 100,
+   "display": "revoked"
+  },
+  {
+   "id": "D2b",
+   "score": 100,
+   "display": "revoked"
+  },
+  {
+   "id": "D2c",
+   "score": 50,
+   "display": "40.40%"
+  },
+  {
+   "id": "D2d",
+   "score": 50,
+   "display": "58.9"
+  },
+  {
+   "id": "D3a",
+   "score": 50,
+   "display": "-3.1 pp"
+  },
+  {
+   "id": "D3b",
+   "score": 100,
+   "display": "1.00"
+  },
+  {
+   "id": "D3c",
+   "score": 100,
+   "display": "1,444 days"
+  }
+ ]
+}

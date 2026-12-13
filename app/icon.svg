@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Keelscore">
+  <defs>
+    <linearGradient id="ks-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10263D"/>
+      <stop offset="1" stop-color="#0A1624"/>
+    </linearGradient>
+    <linearGradient id="ks-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2FB8A6" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#2FB8A6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ks-keel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6C25B"/>
+      <stop offset="1" stop-color="#E39A1E"/>
+    </linearGradient>
+    <clipPath id="ks-clip"><rect width="64" height="64" rx="15"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#ks-tile)"/>
+  <rect x="0" y="35" width="64" height="29" fill="url(#ks-sea)" clip-path="url(#ks-clip)"/>
+  <!-- score bars above deck -->
+  <rect x="21" y="21" width="5" height="8" rx="1.5" fill="#F4F1E8" opacity=".55"/>
+  <rect x="29.5" y="16" width="5" height="13" rx="1.5" fill="#F4F1E8" opacity=".8"/>
+  <rect x="38" y="11" width="5" height="18" rx="1.5" fill="#F4F1E8"/>
+  <!-- waterline -->
+  <path d="M6 35.5c4 0 4-1.6 8-1.6s4 1.6 8 1.6 4-1.6 8-1.6 4 1.6 8 1.6 4-1.6 8-1.6 4 1.6 8 1.6 4-1.6 4-1.6" fill="none" stroke="#3FD0BC" stroke-width="2" stroke-linecap="round"/>
+  <!-- hull -->
+  <path d="M12 31h40l-6.5 8.5h-27z" fill="#F4F1E8"/>
+  <!-- keel with ballast bulb -->
+  <path d="M29.6 39.5h4.8l-1 10.2h-2.8z" fill="url(#ks-keel)"/>
+  <ellipse cx="32" cy="51.2" rx="5.2" ry="2.6" fill="url(#ks-keel)"/>
+</svg>
