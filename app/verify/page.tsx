@@ -80,7 +80,7 @@ export default function VerifyPage() {
     <div className="wrap py-12 md:py-16">
       <p className="kicker">{t("nav_verify")}</p>
       <h1 className="serif text-4xl md:text-5xl mt-3 tracking-tight">{t("verify_title")}</h1>
-      <p className="mt-4 max-w-2xl">This hash is recorded only after you sign the Memo on devnet. Before that transaction, the report can still change. / Hash ini baru tercatat setelah Anda menandatangani Memo di devnet. Sebelum transaksi itu, laporan bisa diubah.</p>
+      <p className="mt-4 max-w-2xl">{t("hash_pending")}</p>
       <p className="mt-4 max-w-2xl muted">{t("verify_sub")}</p>
 
       <form onSubmit={onSubmit} className="mt-10 grid gap-5 max-w-2xl">

@@ -107,6 +107,33 @@ function TercileTable({ b, rangeAsPct }: { b: Block; rangeAsPct?: boolean }) {
   );
 }
 
+// The limits stand next to the numbers, not only in the README.
+function KeyFacts({ d }: { d: Backtest }) {
+  const rows = d.results || [];
+  if (!rows.length) return null;
+  return (
+    <div className="mt-6 border-l-4 rule pl-4 max-w-3xl space-y-3 text-sm">
+      <p>
+        Only 3 of the 10 checks (D1b, D3a, D3c) can be computed from past CoinGecko data. The other 7 (D1a, D1c, D2a, D2b,
+        D2c, D2d, D3b) cannot be tested on the past, so the backtest covers a sub-score, not the full rating.
+      </p>
+      {rows.map((r) => {
+        const dist = (r.rubricSubScore as Block & { scoreDistribution?: Record<string, number> }).scoreDistribution || {};
+        const top = Object.entries(dist).sort((a, b) => b[1] - a[1])[0];
+        const tr = r.rubricSubScore.terciles;
+        return (
+          <p key={r.formationDate} className="num">
+            {r.formationDate}: n {r.n}, Spearman rho {r.rubricSubScore.spearman.rho.toFixed(2)}, p{" "}
+            {r.rubricSubScore.spearman.pValue.toFixed(3)}. Tercile score ranges: low {tr.low.scoreRange.join("–")}, mid{" "}
+            {tr.mid.scoreRange.join("–")}, high {tr.high.scoreRange.join("–")}.
+            {top ? ` ${top[1]} of ${r.n} coins share the sub-score ${top[0]}, so the sub-score barely separates coins.` : ""}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function ProofPage() {
   const { t } = useApp();
   const [st, setSt] = useState<St>({ s: "loading" });
@@ -124,8 +151,9 @@ export default function ProofPage() {
   return (
     <div className="wrap py-12 md:py-16">
       <p className="kicker">{t("nav_proof")}</p>
-      <h1 className="serif text-4xl md:text-5xl mt-3 tracking-tight max-w-3xl">{t("proof_title")}</h1>
-      <p className="mt-4 text-lg font-medium">This score does not forecast price. / Skor ini tidak meramal harga.</p>
+      <h1 className="serif text-4xl md:text-5xl mt-3 tracking-tight max-w-3xl">{t("proof_first")}</h1>
+      <p className="mt-3 text-lg">{t("proof_title")}</p>
+      {st.s === "ok" && <KeyFacts d={st.data} />}
       <p className="mt-4 max-w-2xl muted">{t("proof_sub")}</p>
       <div className="mt-4">
         <Attribution />

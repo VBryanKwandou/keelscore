@@ -26,6 +26,7 @@ export function Header() {
     { href: "/method", label: t("nav_method") },
     { href: "/proof", label: t("nav_proof") },
     { href: "/verify", label: t("nav_verify") },
+    { href: "/watch", label: t("nav_watch") },
   ];
   const isActive = (href: string) => path?.startsWith(href);
 
@@ -101,6 +102,7 @@ export function Footer() {
           <Link href="/method" className="block navlink-plain">{t("nav_method")}</Link>
           <Link href="/proof" className="block navlink-plain">{t("nav_proof")}</Link>
           <Link href="/verify" className="block navlink-plain">{t("nav_verify")}</Link>
+          <Link href="/watch" className="block navlink-plain">{t("nav_watch")}</Link>
         </div>
         <div className="md:col-span-4 space-y-2 md:text-end">
           <Attribution />

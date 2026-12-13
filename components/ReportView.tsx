@@ -63,14 +63,29 @@ export function ReportView({ report }: { report: Report }) {
 
   return (
     <div>
+      {r.knockout && (
+        <div role="alert" className="knockout-bar mb-8">
+          <strong>{t("knockout_reason")}:</strong>{" "}
+          {r.indicators
+            .filter((i) => i.knockout)
+            .map((i) => `${i.id} ${i.name}: ${i.display}`)
+            .join("; ")}
+          . {t("knockout_note")}{" "}
+          <span className="text-sm">{refs(r.indicators.filter((i) => i.knockout).flatMap((i) => i.evidenceIds))}</span>
+        </div>
+      )}
       {/* Header block */}
       <div className="grid gap-8 md:grid-cols-12 items-end">
         <div className="md:col-span-7">
-          <p className="kicker">
-            {r.coin.symbol ? r.coin.symbol.toUpperCase() : ""} {r.coin.coinId ? `· ${r.coin.coinId}` : ""}
-          </p>
+          <p className="kicker">{r.coin.symbol ? r.coin.symbol.toUpperCase() : ""}</p>
           <h1 className="serif text-4xl md:text-5xl mt-2 tracking-tight">{r.coin.name}</h1>
-          {r.coin.mint && <p className="mono text-xs muted mt-2 break-all">mint {r.coin.mint}</p>}
+          {(r.coin.coinId || r.coin.mint) && (
+            <p className="mono text-xs muted mt-2 break-all">
+              {r.coin.coinId ? `coingecko id ${r.coin.coinId}` : ""}
+              {r.coin.coinId && r.coin.mint ? " · " : ""}
+              {r.coin.mint ? `mint ${r.coin.mint}` : ""}
+            </p>
+          )}
           <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-sm">
             <div>
               <dt className="muted">Price</dt>
@@ -115,10 +130,20 @@ export function ReportView({ report }: { report: Report }) {
         <Attribution />
       </div>
 
-      {r.knockout && <p className="mt-6 neg font-medium">{t("knockout_note")}</p>}
 
       {!r.outOfScope && r.indicators.length > 0 && (
         <Section title={t("indicators")}>
+          {(() => {
+            const missing = r.indicators.filter((i) => !i.available);
+            if (missing.length === 0) return null;
+            const have = r.indicators.filter((i) => i.available);
+            const m = have.length ? (have.reduce((a, i) => a + i.score, 0) / have.length).toFixed(1) : "n/a";
+            return (
+              <p className="text-sm mb-4 max-w-3xl">
+                {t("no_data_note").replace("{n}", String(missing.length)).replace("{m}", String(have.length)).replace("{x}", m)}
+              </p>
+            );
+          })()}
           <div className="scrollx">
             <table className="data min-w-[44rem]">
               <thead>
@@ -139,10 +164,17 @@ export function ReportView({ report }: { report: Report }) {
                       <div>{i.name}</div>
                       <div className="text-xs muted">{i.dimension}</div>
                     </td>
-                    <td className="num">{i.available ? i.display : <span className="muted">{t("unavailable")}</span>}</td>
+                    <td className="num">{i.available ? i.display : <span className="nodata">{t("no_data")}</span>}</td>
                     <td className="text-xs muted max-w-[18rem]">{i.rule}</td>
-                    <td className={`num text-right font-medium ${i.score === 0 ? "neg" : ""}`}>
-                      {i.score}
+                    <td className={`num text-right font-medium ${i.available && i.score === 0 ? "neg" : ""}`}>
+                      {i.available ? (
+                        i.score
+                      ) : (
+                        <span className="nodata">
+                          {t("no_data")}
+                          <span className="block text-xs muted">{t("no_data_score")}</span>
+                        </span>
+                      )}
                       {i.knockout ? <span className="block text-xs">knockout</span> : null}
                     </td>
                     <td>{refs(i.evidenceIds)}</td>
@@ -219,17 +251,16 @@ export function ReportView({ report }: { report: Report }) {
         {r.rejected.length === 0 ? (
           <p className="muted">{t("none")}</p>
         ) : (
-          <table className="data max-w-4xl">
-            <tbody>
-              {r.rejected.map((x, k) => (
-                <tr key={k}>
-                  <td className="mono w-12">{x.agent}</td>
-                  <td>{x.text}</td>
-                  <td className="text-sm muted">{x.why}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ol className="max-w-3xl space-y-4">
+            {r.rejected.map((x, k) => (
+              <li key={k} className="border-l-2 rule pl-4">
+                <p className="text-xs muted">
+                  <span className="mono">{x.agent}</span> · {t("rejected_why")}: {x.why}
+                </p>
+                <p className="mt-1 break-words">{x.text}</p>
+              </li>
+            ))}
+          </ol>
         )}
       </Section>
 
@@ -270,6 +301,7 @@ export function ReportView({ report }: { report: Report }) {
       </Section>
 
       <Section title={t("hash")}>
+        <p className="text-sm max-w-3xl mb-3">{t("hash_pending")}</p>
         <p className="mono text-xs break-all">{r.hash}</p>
         <div className="mt-6 flex flex-wrap items-start gap-4">
           <button type="button" className="btn-ghost" onClick={download}>

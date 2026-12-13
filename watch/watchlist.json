@@ -1,0 +1,12 @@
+{
+  "note": "Coins the watcher checks every 6 hours. Use a CoinGecko id or a Solana mint address.",
+  "coins": [
+    "bonk",
+    "jupiter-exchange-solana",
+    "dogwifcoin",
+    "raydium",
+    "pyth-network",
+    "jito-governance-token",
+    "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ"
+  ]
+}
