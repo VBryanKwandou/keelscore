@@ -74,7 +74,7 @@ export interface Report {
   evidence: Evidence[];
   trace: TraceStep[];
   hash: string;                   // sha256 hex of the canonical subset (lib/hash.ts)
-  attribution: "Data by CoinGecko";
+  attribution: "Powered by CoinGecko API";
   model?: string;                 // Gemini model used in agentic mode
   durationMs?: number;            // wall time of the analysis
   budgetExceeded?: boolean;       // true when the time budget forced a deterministic finish

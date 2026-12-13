@@ -115,10 +115,15 @@ export function Footer() {
 }
 
 export function Attribution() {
-  const { t } = useApp();
   return (
-    <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" className="underline-link text-sm inline-flex items-center gap-1.5">
-      {t("data_by")}
-    </a>
+    <div className="text-sm">
+      <p className="inline-flex items-center gap-1.5">
+        Data powered by
+        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
+          <img src="/coingecko.png" alt="CoinGecko" width={64} height={18} style={{ height: 18, width: "auto" }} />
+        </a>
+      </p>
+      <p className="muted">On-chain market data powered by CoinGecko API.</p>
+    </div>
   );
 }

@@ -50,7 +50,7 @@ export function EvidenceDrawer({
             {ev.source === "coingecko" && (
               <p className="mt-3 text-sm">
                 <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" className="underline-link">
-                  {t("data_by")}
+                  Powered by CoinGecko API
                 </a>
               </p>
             )}

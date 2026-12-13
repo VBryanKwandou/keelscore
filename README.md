@@ -1,5 +1,9 @@
 # Keelscore
 
+| Demo video (1:39) | Live app | Repo |
+|---|---|---|
+| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/bryankwandou/keelscore |
+
 **Check the keel before you hold the coin.**
 
 English · [Bahasa Indonesia](README.id.md)
@@ -307,7 +311,7 @@ The route runs on the Node.js runtime with `maxDuration = 60` seconds and is nev
   "outlook": "Healthy",
   "knockout": false,
   "hash": "d756f7de797af00388d8e1ed9040b1e82927920d1a0d1bf4a275b7567198f84d",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash"
 }
 ```
@@ -317,7 +321,7 @@ The route runs on the Node.js runtime with `maxDuration = 60` seconds and is nev
 Picks one live Solana token from CoinGecko's onchain trending pools and new pools, for the "fresh memecoin" example button.
 
 ```json
-{ "mint": "<base58 mint>", "symbol": "BEAT", "name": "...", "attribution": "Data by CoinGecko" }
+{ "mint": "<base58 mint>", "symbol": "BEAT", "name": "...", "attribution": "Powered by CoinGecko API" }
 ```
 
 Returns 404 `{ "error": "no trending Solana token available right now" }` when nothing suitable is found.
@@ -382,7 +386,7 @@ Types live in `lib/types.ts`.
 | `evidence` | `Evidence[]` | Every raw response: `id`, `source` (`coingecko` or `solana-rpc`), `endpoint` (key stripped), `fetchedAt`, `data` |
 | `trace` | `TraceStep[]` | Every tool call, gate decision and forced step with `agent`, `kind`, `name`, `detail`, `evidenceId`, `ok`, `ms` |
 | `hash` | hex string | SHA-256 of the canonical scored subset (see [section 16](#16-the-report-hash)) |
-| `attribution` | string | `"Data by CoinGecko"` |
+| `attribution` | string | `"Powered by CoinGecko API"` |
 | `model` | string | Model name when agents ran |
 | `durationMs` | number | Server time for the whole analysis |
 
@@ -845,7 +849,7 @@ Put it behind a reverse proxy with HTTPS. No database or persistent disk is need
 
 **Can I change the thresholds?** Yes, in `lib/rubric.ts`. Run `npm test` afterwards; the rubric tests pin every boundary.
 
-**How do I cite the data?** "Data by CoinGecko", linked to https://www.coingecko.com/en/api. The app shows this on every report.
+**How do I cite the data?** "Powered by CoinGecko API", linked to https://www.coingecko.com/en/api. The app shows this on every report.
 
 ---
 
@@ -1856,7 +1860,7 @@ HTTP 200, wall time 8.3 s
     }
   ],
   "hash": "d756f7de797af00388d8e1ed9040b1e82927920d1a0d1bf4a275b7567198f84d",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 7782
 }
@@ -2789,7 +2793,7 @@ HTTP 200, wall time 11.1 s
     }
   ],
   "hash": "8d47a1e6474cf873ad8cb948c734bc85fd014176f1aa471e642bd14a6887d935",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 10784
 }
@@ -3749,7 +3753,7 @@ HTTP 200, wall time 6.9 s
     }
   ],
   "hash": "ecee900fcdeaaca4ca9ac956a868bfd8455914e84f85238ee60e2427ece8352a",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 6870
 }
@@ -4692,7 +4696,7 @@ HTTP 200, wall time 7.0 s
     }
   ],
   "hash": "2515d2d7b4fce5d014177a4bec35e249c04967017f7f3ac8be7ffc308aa0613a",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 6995
 }
@@ -5451,7 +5455,7 @@ HTTP 200, wall time 3.1 s
     }
   ],
   "hash": "9fbc236eb71e9ff4f5565b647cc768ea80bbfec703506055177c263d5f5c682d",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "durationMs": 2946
 }
 ```
@@ -6053,7 +6057,7 @@ HTTP 200, wall time 7.3 s
     }
   ],
   "hash": "6190ac04f99217428ce6f49878843364af1d8cc7d76ac5ba7debc3fa5c3ebf65",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 7155
 }
@@ -6851,7 +6855,7 @@ HTTP 200, wall time 1.4 s
     }
   ],
   "hash": "2229ff23236fb129ebb1ac292406f2c1151264728e85b72266730e7bb53864dc",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "durationMs": 1369
 }
 ```
@@ -7496,7 +7500,7 @@ HTTP 200, wall time 13.7 s
     }
   ],
   "hash": "265c452d1897697b6b5bf5838f016ea3087f9ad18635c1d62059fc163c3a9bbc",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 13662
 }
@@ -8042,7 +8046,7 @@ HTTP 200, wall time 2.7 s
     }
   ],
   "hash": "1b462f8fe41d08249a745d9e82e94ca55f6c560ae6c4c213711379d9f7d057ae",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 2636
 }

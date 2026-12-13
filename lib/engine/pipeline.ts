@@ -165,7 +165,7 @@ async function finish(ctx: Ctx, query: string, asOf: string, agentsRun: ("A1" | 
     evidence: ctx.evidence,
     trace: ctx.trace,
     hash: "",
-    attribution: "Data by CoinGecko",
+    attribution: "Powered by CoinGecko API",
     ...(agentsRun.length ? { model: geminiModel() } : {}),
     ...part,
   };

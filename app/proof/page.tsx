@@ -125,6 +125,7 @@ export default function ProofPage() {
     <div className="wrap py-12 md:py-16">
       <p className="kicker">{t("nav_proof")}</p>
       <h1 className="serif text-4xl md:text-5xl mt-3 tracking-tight max-w-3xl">{t("proof_title")}</h1>
+      <p className="mt-4 text-lg font-medium">This score does not forecast price. / Skor ini tidak meramal harga.</p>
       <p className="mt-4 max-w-2xl muted">{t("proof_sub")}</p>
       <div className="mt-4">
         <Attribution />

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     "Paste a Solana token. Three agents gather CoinGecko and Solana onchain data, code scores ten checks with fixed rules, and you can pin the report hash to Solana devnet.",
   openGraph: {
     title: "Keelscore: check the keel before you hold the coin",
-    description: "Ten fixed checks on any Solana token, evidence behind every number, and a hash on Solana devnet. Data by CoinGecko.",
+    description: "Ten fixed checks on any Solana token, evidence behind every number, and a hash on Solana devnet. Data powered by CoinGecko API.",
     url: SITE,
     siteName: "Keelscore",
     images: [{ url: "/og.png", width: 1200, height: 630 }],

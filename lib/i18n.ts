@@ -36,7 +36,7 @@ const en = {
   how_3_t: "Recorded onchain",
   how_3_d:
     "Record the report hash on Solana devnet with your own wallet. Anyone can later check that the rating was not edited.",
-  data_by: "Data by CoinGecko",
+  data_by: "Data powered by",
   not_advice: "Not investment advice.",
   // analyze
   running: "Running analysis",
@@ -284,7 +284,7 @@ const id: Record<DictKey, string> = {
   how_3_t: "Tercatat onchain",
   how_3_d:
     "Catat hash laporan di Solana devnet dengan wallet Anda sendiri. Siapa pun bisa memeriksa bahwa penilaian tidak diubah.",
-  data_by: "Data by CoinGecko",
+  data_by: "Data powered by",
   not_advice: "Bukan saran investasi.",
   running: "Analisis berjalan",
   step_a1: "A1 Agen data: mengumpulkan data CoinGecko dan onchain Solana",

@@ -1,5 +1,13 @@
 # Keelscore
 
+| Video demo (1:39) | Aplikasi | Repo |
+|---|---|---|
+| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/bryankwandou/keelscore |
+
+| Video demo (1:39) | Aplikasi | Repo |
+|---|---|---|
+| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/bryankwandou/keelscore |
+
 **Periksa lunasnya sebelum memegang koinnya.**
 
 [English](README.md) · Bahasa Indonesia
@@ -275,7 +283,7 @@ Route berjalan di runtime Node.js dengan `maxDuration = 60` detik dan tidak pern
 Memilih satu token Solana yang sedang aktif dari pool trending dan pool baru di CoinGecko, untuk tombol contoh "memecoin baru".
 
 ```json
-{ "mint": "<mint base58>", "symbol": "BEAT", "name": "...", "attribution": "Data by CoinGecko" }
+{ "mint": "<mint base58>", "symbol": "BEAT", "name": "...", "attribution": "Powered by CoinGecko API" }
 ```
 
 Mengembalikan 404 `{ "error": "no trending Solana token available right now" }` bila tidak ada yang cocok.
@@ -337,7 +345,7 @@ Tipe data ada di `lib/types.ts`.
 | `evidence` | `Evidence[]` | Setiap respons mentah: `id`, `source` (`coingecko` atau `solana-rpc`), `endpoint` (tanpa key), `fetchedAt`, `data` |
 | `trace` | `TraceStep[]` | Setiap panggilan alat, keputusan gerbang, dan langkah paksa: `agent`, `kind`, `name`, `detail`, `evidenceId`, `ok`, `ms` |
 | `hash` | string hex | SHA-256 dari subset yang dinilai, dalam bentuk kanonik (lihat [bagian 16](#16-hash-laporan)) |
-| `attribution` | string | `"Data by CoinGecko"` |
+| `attribution` | string | `"Powered by CoinGecko API"` |
 | `model` | string | Nama model bila agen berjalan |
 | `durationMs` | angka | Waktu server untuk seluruh analisis |
 
@@ -788,7 +796,7 @@ Pasang di belakang reverse proxy dengan HTTPS. Tidak perlu database atau disk pe
 
 **Bisakah ambangnya diubah?** Bisa, di `lib/rubric.ts`. Jalankan `npm test` setelahnya; tes rubrik mengunci setiap batas.
 
-**Bagaimana menyebut sumber datanya?** "Data by CoinGecko", tertaut ke https://www.coingecko.com/en/api. Aplikasi menampilkannya di setiap laporan.
+**Bagaimana menyebut sumber datanya?** "Powered by CoinGecko API", tertaut ke https://www.coingecko.com/en/api. Aplikasi menampilkannya di setiap laporan.
 
 ---
 
@@ -1799,7 +1807,7 @@ HTTP 200, waktu total 8.3 dtk
     }
   ],
   "hash": "d756f7de797af00388d8e1ed9040b1e82927920d1a0d1bf4a275b7567198f84d",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 7782
 }
@@ -2732,7 +2740,7 @@ HTTP 200, waktu total 11.1 dtk
     }
   ],
   "hash": "8d47a1e6474cf873ad8cb948c734bc85fd014176f1aa471e642bd14a6887d935",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 10784
 }
@@ -3692,7 +3700,7 @@ HTTP 200, waktu total 6.9 dtk
     }
   ],
   "hash": "ecee900fcdeaaca4ca9ac956a868bfd8455914e84f85238ee60e2427ece8352a",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 6870
 }
@@ -4635,7 +4643,7 @@ HTTP 200, waktu total 7.0 dtk
     }
   ],
   "hash": "2515d2d7b4fce5d014177a4bec35e249c04967017f7f3ac8be7ffc308aa0613a",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 6995
 }
@@ -5394,7 +5402,7 @@ HTTP 200, waktu total 3.1 dtk
     }
   ],
   "hash": "9fbc236eb71e9ff4f5565b647cc768ea80bbfec703506055177c263d5f5c682d",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "durationMs": 2946
 }
 ```
@@ -5996,7 +6004,7 @@ HTTP 200, waktu total 7.3 dtk
     }
   ],
   "hash": "6190ac04f99217428ce6f49878843364af1d8cc7d76ac5ba7debc3fa5c3ebf65",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 7155
 }
@@ -6794,7 +6802,7 @@ HTTP 200, waktu total 1.4 dtk
     }
   ],
   "hash": "2229ff23236fb129ebb1ac292406f2c1151264728e85b72266730e7bb53864dc",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "durationMs": 1369
 }
 ```
@@ -7439,7 +7447,7 @@ HTTP 200, waktu total 13.7 dtk
     }
   ],
   "hash": "265c452d1897697b6b5bf5838f016ea3087f9ad18635c1d62059fc163c3a9bbc",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 13662
 }
@@ -7985,7 +7993,7 @@ HTTP 200, waktu total 2.7 dtk
     }
   ],
   "hash": "1b462f8fe41d08249a745d9e82e94ca55f6c560ae6c4c213711379d9f7d057ae",
-  "attribution": "Data by CoinGecko",
+  "attribution": "Powered by CoinGecko API",
   "model": "gemini-3.5-flash",
   "durationMs": 2636
 }
