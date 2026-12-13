@@ -991,7 +991,7 @@ pre.json {
 /* Knockout reason: one red line above the score and the table. */
 .knockout-bar {
   border-left: 4px solid var(--neg);
-  background: color-mix(in srgb, var(--neg) 10%%, transparent);
+  background: color-mix(in srgb, var(--neg) 10%, transparent);
   padding: 0.75rem 1rem;
 }
 .knockout-bar strong { color: var(--neg); }
