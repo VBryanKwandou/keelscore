@@ -118,11 +118,42 @@ export function Footer() {
 
 export function Attribution() {
   return (
-    <div className="text-sm">
-      <p className="inline-flex items-center gap-1.5">
-        Data powered by
-        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-          <img src="/coingecko.png" alt="CoinGecko" width={64} height={18} style={{ height: 18, width: "auto" }} />
+    <div className="text-sm space-y-1">
+      <p className="inline-flex flex-wrap items-center gap-1.5">
+        <a
+          href="https://www.geckoterminal.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 underline-link"
+        >
+          <img src="/brand/geckoterminal-symbol.svg" alt="" aria-hidden="true" width={16} height={16} />
+          <span>On-chain data provided by GeckoTerminal</span>
+        </a>
+        <span aria-hidden="true" className="muted">·</span>
+        <span>Powered by</span>
+        <a
+          href="https://www.coingecko.com/en/api"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center"
+          aria-label="Powered by CoinGecko API"
+        >
+          <img
+            src="/brand/coingecko-light.png"
+            alt="CoinGecko API"
+            width={512}
+            height={89}
+            className="cg-logo-light"
+            style={{ height: 18, width: "auto" }}
+          />
+          <img
+            src="/brand/coingecko-dark.png"
+            alt="CoinGecko API"
+            width={512}
+            height={89}
+            className="cg-logo-dark"
+            style={{ height: 18, width: "auto" }}
+          />
         </a>
       </p>
       <p className="muted">On-chain market data powered by CoinGecko API.</p>

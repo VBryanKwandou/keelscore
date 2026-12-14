@@ -1002,3 +1002,7 @@ pre.json {
   padding: 0 0.35rem;
   font-style: italic;
 }
+
+.cg-logo-dark { display: none; }
+html.dark .cg-logo-dark { display: inline-block; }
+html.dark .cg-logo-light { display: none; }

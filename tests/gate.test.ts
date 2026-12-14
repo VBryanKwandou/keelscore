@@ -49,3 +49,17 @@ test("tidyNumbers rounds raw agent numbers for reading and leaves ids, years and
   eq(tidyNumbers("Price 0.000012345 in 2026, see D1a and E12, cap $115.07K, 1,234,567 users."), "Price 0.0000123 in 2026, see D1a and E12, cap $115.07K, 1,234,567 users.");
   eq(tidyNumbers("Mint Gvu8htuLei6NJWZbDXZdkW95Q68JBQCLFWZVgQcofZSk stays as is, score 35, ratio 1.00."), "Mint Gvu8htuLei6NJWZbDXZdkW95Q68JBQCLFWZVgQcofZSk stays as is, score 35, ratio 1.00.");
 });
+
+test("accepts verbatim high-precision floats (>12 decimals) from evidence", () => {
+  const hpEv: Evidence[] = [
+    {
+      id: "E-calc",
+      source: "computed",
+      endpoint: "computed:indicators",
+      fetchedAt: "",
+      data: { ratio: 0.07044586538572047, top10: 54.29142207792208 },
+    },
+  ];
+  ok(checkText("Turnover is 0.07044586538572047 with 54.29142207792208% top-10 share.", ["E-calc"], hpEv).ok);
+  eq(checkText("Turnover is 0.07044586539999999.", ["E-calc"], hpEv).ok, false);
+});

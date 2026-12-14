@@ -67,7 +67,12 @@ export function matches(n: ShownNumber, pool: number[]): boolean {
     const a = Math.abs(v);
     const cands = n.percent ? [a, a * 100] : [a];
     for (const c of cands) {
-      if (roundTo(c / n.mult, n.decimals) === target) return true;
+      const scaled = c / n.mult;
+      if (n.decimals > 12) {
+        if (roundTo(scaled, 12) === roundTo(target, 12)) return true;
+      } else if (roundTo(scaled, n.decimals) === target) {
+        return true;
+      }
     }
   }
   return false;

@@ -1,6 +1,6 @@
 # Keelscore
 
-| Demo video (1:39) | Live app | Repo |
+| Demo video (1:38) | Live app | Repo |
 |---|---|---|
 | https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/bryankwandou/keelscore |
 
@@ -219,7 +219,7 @@ Run it yourself: `node scripts/watch.mjs` (uses the live app; set `KEELSCORE_URL
 
 ## 8. Attribution
 
-Data powered by CoinGecko (official logo, linked to https://www.coingecko.com/en/api) in the hero, the report header and the footer. On-chain market data powered by CoinGecko API. Mint and freeze authority reads come from Solana RPC, not CoinGecko.
+Data powered by CoinGecko API (theme-aware official dark/light logo linked to https://www.coingecko.com/en/api) and on-chain data provided by GeckoTerminal (linked to https://www.geckoterminal.com) in the hero, the report header and the footer. Mint and freeze authority reads come from Solana RPC, not CoinGecko.
 
 ## 9. Screenshots
 
