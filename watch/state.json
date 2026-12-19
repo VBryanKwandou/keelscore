@@ -8,8 +8,8 @@
     "mode": "deterministic",
     "agentsRun": [],
     "rejected": 0,
-    "hash": "df2be5f23ec8dfdb367b1b1d495f1f388bfe2dca08d8e07be00650395cca9250",
-    "asOf": "2026-12-19T01:22:42.303Z",
+    "hash": "2970fc3501cc766be4a19f7d0daf5b19eac3a159d58a66d0bb6b5f495998a4de",
+    "asOf": "2026-12-19T07:13:23.508Z",
     "indicatorScores": {
       "D1a": 50,
       "D1b": 100,
@@ -32,8 +32,8 @@
     "mode": "deterministic",
     "agentsRun": [],
     "rejected": 0,
-    "hash": "05d4783c764916cdbfdd22749223ef266ab42bc2089cb5bfccd5f786d3741d93",
-    "asOf": "2026-12-19T01:23:03.398Z",
+    "hash": "747278b81881661c746f931174f6d29e4e56752a7706c42e1b4ad2e62ef131b8",
+    "asOf": "2026-12-19T07:13:24.836Z",
     "indicatorScores": {
       "D1a": 100,
       "D1b": 100,
@@ -56,8 +56,8 @@
     "mode": "deterministic",
     "agentsRun": [],
     "rejected": 0,
-    "hash": "763c911935da8c9d39d28d899ef880bfd71e50a43d9f0554f3d5c61b3de652a7",
-    "asOf": "2026-12-19T01:23:04.154Z",
+    "hash": "8622099d7607bed203668e2915201482a9c58419795b6e2498316448ebf95b2f",
+    "asOf": "2026-12-19T07:13:25.557Z",
     "indicatorScores": {
       "D1a": 100,
       "D1b": 100,
@@ -80,8 +80,8 @@
     "mode": "deterministic",
     "agentsRun": [],
     "rejected": 0,
-    "hash": "395761c1cafff24e86d47d467bd5bbaba0bac579ca6c167cc44ce082fb125e76",
-    "asOf": "2026-12-19T01:23:04.692Z",
+    "hash": "b93136b00cbe4631af296dba30e0cb2d575d58720cb787c177bcb38176d1faae",
+    "asOf": "2026-12-19T07:13:26.348Z",
     "indicatorScores": {
       "D1a": 100,
       "D1b": 100,
@@ -97,15 +97,15 @@
   },
   "pyth-network": {
     "outlook": "Healthy",
-    "score": 80,
+    "score": 85,
     "knockout": false,
     "knockoutReasons": [],
     "noData": [],
     "mode": "deterministic",
     "agentsRun": [],
     "rejected": 0,
-    "hash": "8a25601d92d3b9e1b1cad6d8b4e0e26e625f8d60b6fa87fc1fcbdff95e948f93",
-    "asOf": "2026-12-19T01:23:05.276Z",
+    "hash": "6a67b842533e1ed8490864cd2a447d24f5b1d3602231328d01d3df0aeca2de3b",
+    "asOf": "2026-12-19T07:13:26.822Z",
     "indicatorScores": {
       "D1a": 50,
       "D1b": 100,
@@ -114,7 +114,7 @@
       "D2b": 100,
       "D2c": 50,
       "D2d": 100,
-      "D3a": 50,
+      "D3a": 100,
       "D3b": 50,
       "D3c": 100
     }
@@ -128,8 +128,8 @@
     "mode": "deterministic",
     "agentsRun": [],
     "rejected": 0,
-    "hash": "3997d56421239ac9b22b3968f186ebcd077f2752b207066dab3ce3a35887a9de",
-    "asOf": "2026-12-19T01:23:06.109Z",
+    "hash": "94271540fbae252a49003b2333a897586b9490d429756e60b346ec05908a153f",
+    "asOf": "2026-12-19T07:13:27.486Z",
     "indicatorScores": {
       "D1a": 50,
       "D1b": 100,
@@ -156,8 +156,8 @@
     "mode": "deterministic",
     "agentsRun": [],
     "rejected": 0,
-    "hash": "5b72e6a87b9669a7fb5fc8324d4a10f2ad676578ac16a29e251da2bc5bfd3566",
-    "asOf": "2026-12-19T01:23:06.883Z",
+    "hash": "232cf79649252aafba07ae25ed38eeaf99c67b138aaed054a67d4548b2899284",
+    "asOf": "2026-12-19T07:13:28.271Z",
     "indicatorScores": {
       "D1a": 50,
       "D1b": 50,
