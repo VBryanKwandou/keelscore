@@ -1,5 +1,5 @@
 // Pipeline: resolve (code) → A1 data → gate → indicators (code) → A2 research → gate → A3 reasons → gate → hash.
-// Without a Gemini key, on a Gemini error or past the time budget, the same steps finish deterministically.
+// Without a model key, when every model lane fails, or past the time budget, the same steps finish deterministically.
 
 import type { Finding, Report } from "../types";
 import { classify, computeSaw, isBurnedAuthority } from "../rubric";
@@ -8,7 +8,7 @@ import { Ctx } from "./context";
 import { outOfScopeReason, resolveInput, toolPeers, type CoinCore } from "./data";
 import { computeIndicators } from "./indicators";
 import { BudgetError, fetchMissing, runA1, runA2, runA3 } from "./agents";
-import { geminiModel, hasGemini } from "./gemini";
+import { hasModel, modelLanes } from "./gemini";
 import { templateCounter, templateFindings, templateReason, templateSelfChecks } from "./templates";
 import type { MintInfo } from "./solana";
 import { tidyNumbers } from "./format";
@@ -23,10 +23,10 @@ export interface AnalyzeOptions {
 export async function analyze(query: string, opts: AnalyzeOptions = {}): Promise<Report> {
   const ctx = new Ctx(opts.budgetMs ?? 50_000);
   const asOf = new Date().toISOString();
-  let agentic = !opts.forceDeterministic && hasGemini();
+  let agentic = !opts.forceDeterministic && hasModel();
   const rejected: Report["rejected"] = [];
   const agentsRun: ("A1" | "A2" | "A3")[] = [];
-  ctx.step({ agent: "code", kind: "info", name: "mode", detail: agentic ? `agentic (${geminiModel()})` : "deterministic (no Gemini key)", ok: true });
+  ctx.step({ agent: "code", kind: "info", name: "mode", detail: agentic ? `agentic (${modelLanes().map((l) => l.model).join(", then ")})` : opts.forceDeterministic ? "deterministic (requested)" : "deterministic (no model key)", ok: true });
 
   const fallback = (agent: string, e: unknown) => {
     agentic = false;
@@ -166,7 +166,7 @@ async function finish(ctx: Ctx, query: string, asOf: string, agentsRun: ("A1" | 
     trace: ctx.trace,
     hash: "",
     attribution: "Powered by CoinGecko API",
-    ...(agentsRun.length ? { model: geminiModel() } : {}),
+    ...(agentsRun.length ? { model: Array.from(ctx.models).join(", ") } : {}),
     ...part,
   };
   // Readable numbers in agent prose (after the gate, before the hash).

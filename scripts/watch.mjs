@@ -2,7 +2,8 @@
 // Keelscore watcher: runs on a schedule with nobody at the keyboard (.github/workflows/watch.yml).
 // For each coin in watch/watchlist.json it calls the live /api/analyze (the same three agents,
 // the same code scoring, the same number gate) and compares the result with watch/state.json.
-// It writes a brief only when the rating changes or a mint/freeze knockout appears.
+// It writes a brief only when the rating changes or a mint/freeze knockout appears, or when the agents
+// themselves stop or come back (a watcher that loses its model must say so, not just log it).
 // Every run, quiet or not, is appended to watch/runs.jsonl so the history can be audited.
 // Optional delivery: DISCORD_WEBHOOK_URL, or TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID.
 // A failed analysis is logged as an error and the previous state is kept; nothing is guessed.
@@ -14,6 +15,7 @@ const ROOT = process.cwd();
 const DIR = join(ROOT, "watch");
 const BASE = process.env.KEELSCORE_URL || "https://keelscore.vercel.app";
 const TIMEOUT_MS = 70_000;
+const PAUSE_MS = Number(process.env.WATCH_PAUSE_MS ?? 10_000); // between coins, to stay inside free model limits
 
 const readJson = (p, fallback) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : fallback);
 
@@ -49,6 +51,8 @@ function summary(r) {
     noData: r.indicators.filter((i) => !i.available).map((i) => i.id),
     mode: r.mode,
     agentsRun: r.agentsRun || [],
+    ...(r.model ? { model: r.model } : {}),
+    ...(r.mode === "agentic" ? {} : { fallback: r.trace?.find((t) => t.name === "deterministic fallback")?.detail || "no model key" }),
     rejected: r.rejected.length,
     hash: r.hash,
     asOf: r.asOf,
@@ -112,7 +116,8 @@ async function main() {
   const results = [];
   const briefs = [];
 
-  for (const query of list) {
+  for (const [n, query] of list.entries()) {
+    if (n) await new Promise((done) => setTimeout(done, PAUSE_MS));
     try {
       const r = await analyze(query);
       if (r.outOfScope) {
@@ -136,6 +141,24 @@ async function main() {
     }
   }
 
+  // Agent health for the whole run: "on" only when every scored coin went through all three agents.
+  const scored = results.filter((x) => x.mode);
+  const off = scored.filter((x) => x.mode !== "agentic");
+  const agents = !scored.length ? "unknown" : !off.length ? "on" : off.length === scored.length ? "off" : "partial";
+  const before = readJson(join(DIR, "health.json"), {}).agents;
+  if (agents !== "unknown") {
+    if (agents !== (before ?? "on")) {
+      briefs.unshift([
+        "## Watcher health",
+        "",
+        `- Agents: ${before ?? "on"} → **${agents}** (${scored.length - off.length} of ${scored.length} coins went through all three agents)`,
+        ...(off.length ? [`- Reason: ${off[0].fallback}`, "- Ratings below still hold: code computes every score, with or without a model. Agent sentences are missing."] : []),
+        "",
+      ].join("\n"));
+    }
+    writeFileSync(join(DIR, "health.json"), JSON.stringify({ agents, runAt }, null, 2) + "\n");
+  }
+
   let delivered = [];
   if (briefs.length) {
     const text = `# Keelscore watcher brief, ${runAt.slice(0, 16).replace("T", " ")} UTC\n\nData powered by CoinGecko API. Authority reads from Solana RPC.\n\n${briefs.join("\n")}`;
@@ -146,8 +169,8 @@ async function main() {
   }
 
   writeFileSync(join(DIR, "state.json"), JSON.stringify(state, null, 2) + "\n");
-  appendFileSync(join(DIR, "runs.jsonl"), JSON.stringify({ runAt, source: BASE, briefs: briefs.length, delivered, results }) + "\n");
-  console.log(`run ${runAt}: ${results.map((x) => `${x.query}=${x.status}${x.outlook ? `(${x.outlook} ${x.score})` : ""}`).join(", ")}; briefs ${briefs.length}`);
+  appendFileSync(join(DIR, "runs.jsonl"), JSON.stringify({ runAt, source: BASE, agents, briefs: briefs.length, delivered, results }) + "\n");
+  console.log(`run ${runAt}: ${results.map((x) => `${x.query}=${x.status}${x.outlook ? `(${x.outlook} ${x.score})` : ""}`).join(", ")}; agents ${agents}; briefs ${briefs.length}`);
 }
 
 main().catch((e) => {

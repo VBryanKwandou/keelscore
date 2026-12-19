@@ -1,4 +1,9 @@
-// Minimal Gemini REST client with function calling. The key is read at call time and only sent as a header.
+// Minimal Gemini REST client with function calling, and the hedged call every agent step goes through.
+// Lanes are tried in order: Gemini flash-lite models first, then an open model on Groq when GROQ_API_KEY is set.
+// Two providers, because a billing or quota problem at one of them answers every model with the same error.
+// Keys are read at call time and only sent as a header.
+
+import { callGroq, groqKey, groqModel } from "./groq";
 
 export interface Part {
   text?: string;
@@ -25,19 +30,29 @@ export function geminiKey(): string {
   return (process.env.GEMINI_API_KEY || "").replace(/[^\x21-\x7E]/g, "");
 }
 export function geminiModel(): string {
-  return process.env.GEMINI_MODEL || "gemini-3.5-flash";
+  return process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 }
 export function hasGemini(): boolean {
   return geminiKey().length > 0;
 }
 
-const FALLBACK_MODEL = "gemini-3.5-flash";
-// Retry order when a model is overloaded (503) or hangs. All three answer function calls.
-const ROTATION = ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
-export function modelFor(attempt: number): string {
-  if (attempt <= 1) return geminiModel();
-  const others = ROTATION.filter((m) => m !== geminiModel());
-  return others[(attempt - 2) % others.length] || geminiModel();
+const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+// Used after the configured model when it is overloaded (503) or hangs. Both answer function calls.
+const ROTATION = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+
+export interface Lane {
+  provider: "gemini" | "groq";
+  model: string;
+}
+/** Every model the agents may use, in the order they are tried. Empty when no model key is set. */
+export function modelLanes(): Lane[] {
+  const out: Lane[] = [];
+  if (hasGemini()) for (const model of Array.from(new Set([geminiModel(), ...ROTATION]))) out.push({ provider: "gemini", model });
+  if (groqKey()) out.push({ provider: "groq", model: groqModel() });
+  return out;
+}
+export function hasModel(): boolean {
+  return modelLanes().length > 0;
 }
 
 export class GeminiError extends Error {}
@@ -48,9 +63,9 @@ export async function callGemini(opts: {
   tools?: FunctionDecl[];
   json?: boolean;
   timeoutMs: number;
-  attempt?: number; // 1-based; later attempts rotate to other models when one is overloaded
+  model?: string;
 }): Promise<GeminiReply> {
-  const model = modelFor(opts.attempt ?? 1);
+  const model = opts.model ?? geminiModel();
   const body: Record<string, unknown> = {
     systemInstruction: { parts: [{ text: opts.system }] },
     contents: opts.contents,
@@ -105,13 +120,15 @@ export function parseJsonLoose<T = unknown>(text: string): T | null {
 }
 
 /**
- * Hedged call: start on the primary model, and if no answer arrives within hedgeMs start the same
- * request on the next model. The first valid reply wins and the other request is aborted.
+ * Hedged call: start on the first lane, and if no answer arrives within hedgeMs start the same
+ * request on the next lane. The first valid reply wins and later replies are ignored.
  * Gemini latency is spiky per model (measured 0.6 s to 20 s for the same prompt), so this keeps
  * one slow model from stalling an agent.
  */
-export async function callGeminiHedged(opts: Parameters<typeof callGemini>[0] & { hedgeMs?: number; lanes?: number }): Promise<GeminiReply & { model: string }> {
-  const lanes = Math.max(1, opts.lanes ?? 3);
+export async function callModelHedged(opts: Omit<Parameters<typeof callGemini>[0], "model"> & { hedgeMs?: number }): Promise<GeminiReply & { model: string }> {
+  const order = modelLanes();
+  const lanes = order.length;
+  if (!lanes) throw new GeminiError("no model key is set");
   const hedgeMs = opts.hedgeMs ?? 3_500;
   const start = Date.now();
   return await new Promise((resolve, reject) => {
@@ -123,9 +140,9 @@ export async function callGeminiHedged(opts: Parameters<typeof callGemini>[0] & 
     const launch = (lane: number) => {
       if (done) return;
       started += 1;
-      const model = modelFor(lane + 1);
-      const left = opts.timeoutMs - (Date.now() - start);
-      callGemini({ ...opts, attempt: lane + 1, timeoutMs: Math.max(1000, left) })
+      const { provider, model } = order[lane];
+      const left = Math.max(1000, opts.timeoutMs - (Date.now() - start));
+      (provider === "groq" ? callGroq({ ...opts, model, timeoutMs: left }) : callGemini({ ...opts, model, timeoutMs: left }))
         .then((r) => {
           if (done) return;
           done = true;
@@ -135,7 +152,7 @@ export async function callGeminiHedged(opts: Parameters<typeof callGemini>[0] & 
         .catch((e) => {
           errors.push((e as Error)?.message || "error");
           failed += 1;
-          // A fast failure (503) opens the next lane at once instead of waiting for the hedge timer.
+          // A fast failure (403, 429, 503) opens the next lane at once instead of waiting for the hedge timer.
           if (!done && started < lanes && failed === started) launch(started);
           if (!done && failed >= lanes) {
             done = true;

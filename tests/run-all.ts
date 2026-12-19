@@ -4,6 +4,7 @@ import "./rubric.test";
 import "./gate.test";
 import "./hash.test";
 import "./pipeline.test";
+import "./models.test";
 
 (async () => {
   process.env.COINGECKO_API_KEY = process.env.COINGECKO_API_KEY || "test";

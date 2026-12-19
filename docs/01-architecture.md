@@ -28,7 +28,7 @@ Every tool result is stored as an evidence record with an id (`E1`, `E2`, ...), 
 
 ## Deterministic fallback
 
-Without `GEMINI_API_KEY`, or when Gemini returns an error, code fetches all data, scores it and fills reasons from templates. The report shows `mode: "deterministic"`. The app works fully in this mode.
+The agents try the Gemini flash-lite models first and, when `GROQ_API_KEY` is set, an open model on Groq after that. Without any model key, or when every model fails, code fetches all data, scores it and fills reasons from templates. The report shows `mode: "deterministic"`. The app works fully in this mode.
 
 ## Agent trace
 

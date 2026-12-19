@@ -3,7 +3,7 @@
 
 export const revalidate = 300;
 
-const RAW = "https://raw.githubusercontent.com/bryankwandou/keelscore/main/watch";
+const RAW = "https://raw.githubusercontent.com/VBryanKwandou/keelscore/main/watch";
 
 type Result = {
   query: string;
@@ -14,9 +14,11 @@ type Result = {
   noData?: string[];
   rejected?: number;
   mode?: string;
+  agentsRun?: string[];
+  fallback?: string;
   error?: string;
 };
-type Run = { runAt: string; briefs: number; delivered: string[]; results: Result[] };
+type Run = { runAt: string; agents?: string; briefs: number; delivered: string[]; results: Result[] };
 
 async function getText(path: string): Promise<string | null> {
   try {
@@ -42,6 +44,10 @@ export default async function WatchPage() {
     .filter((x): x is Run => x !== null)
     .reverse();
   const last = runs[0];
+  // Older log lines have no "agents" field, so this counts the coins instead.
+  const agentic = (r: Run) => r.results.filter((x) => x.mode === "agentic").length;
+  const scored = (r: Run) => r.results.filter((x) => x.mode).length;
+  const agentText = (r: Run) => (agentic(r) === scored(r) ? "agents on" : agentic(r) === 0 ? "agents off, code only" : `agents on for ${agentic(r)} of ${scored(r)}`);
 
   return (
     <div className="wrap py-12 md:py-16">
@@ -50,12 +56,12 @@ export default async function WatchPage() {
       <p className="mt-4 max-w-2xl">
         Every 6 hours a GitHub Actions job sends each coin on the watch list through the same three agents, the same code
         scoring and the same number gate as the analyze page. It writes a brief only when a rating changes or a mint or
-        freeze knockout appears. Quiet runs are still logged below.
+        freeze knockout appears, or when the agents themselves stop or come back. Quiet runs are still logged below.
       </p>
       <p className="mt-2 text-sm muted max-w-2xl">
         Schedule: <span className="mono">.github/workflows/watch.yml</span> · script{" "}
         <span className="mono">scripts/watch.mjs</span> · log{" "}
-        <a className="underline-link" href="https://github.com/bryankwandou/keelscore/tree/main/watch">watch/</a>
+        <a className="underline-link" href="https://github.com/VBryanKwandou/keelscore/tree/main/watch">watch/</a>
       </p>
 
       <section className="border-t rule pt-6 mt-12">
@@ -68,14 +74,22 @@ export default async function WatchPage() {
               <span className="num">{last.runAt.replace("T", " ").slice(0, 16)} UTC</span> · briefs written:{" "}
               <span className="num">{last.briefs}</span> · runs logged: <span className="num">{runs.length}</span>
             </p>
+            {agentic(last) < scored(last) && (
+              <p className="mb-4 max-w-2xl">
+                In this run {agentic(last) === 0 ? "no coin" : "not every coin"} went through the language model agents. The scores
+                still hold, because code computes them from CoinGecko and Solana data. The agent sentences are missing.
+                {last.results.find((x) => x.fallback) && <span className="mono text-xs block mt-1 muted">{last.results.find((x) => x.fallback)!.fallback}</span>}
+              </p>
+            )}
             <div className="scrollx">
-              <table className="data min-w-[40rem]">
+              <table className="data min-w-[44rem]">
                 <thead>
                   <tr>
                     <th>Coin</th>
                     <th>Status</th>
                     <th>Rating</th>
                     <th className="text-right">Score</th>
+                    <th>Agents</th>
                     <th>No data</th>
                     <th className="text-right">Rejected sentences</th>
                   </tr>
@@ -90,6 +104,7 @@ export default async function WatchPage() {
                         {r.knockout ? " (knockout)" : ""}
                       </td>
                       <td className="num text-right">{r.score ?? "-"}</td>
+                      <td className="mono text-xs">{r.agentsRun?.length ? r.agentsRun.join(" ") : r.mode ? "off" : "-"}</td>
                       <td className="mono text-xs">{r.noData && r.noData.length ? r.noData.join(" ") : "-"}</td>
                       <td className="num text-right">{r.rejected ?? "-"}</td>
                     </tr>
@@ -118,7 +133,7 @@ export default async function WatchPage() {
           {runs.slice(0, 20).map((r) => (
             <li key={r.runAt} className="num">
               {r.runAt.replace("T", " ").slice(0, 16)} UTC · {r.results.filter((x) => x.status !== "error").length}/
-              {r.results.length} checked · briefs {r.briefs}
+              {r.results.length} checked · {agentText(r)} · briefs {r.briefs}
             </li>
           ))}
         </ul>

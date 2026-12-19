@@ -21,6 +21,7 @@ export class Ctx {
   mint: string | null = null;
   calc: Record<string, number | string | null> = {};
   budgetExceeded = false;
+  models = new Set<string>(); // every model that answered an agent step in this analysis
   private n = 0;
 
   constructor(budgetMs = 50_000) {

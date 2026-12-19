@@ -6,7 +6,7 @@ import { resolveInput, isMint } from "../lib/engine/data";
 import { analyze, NotFoundError } from "../lib/engine/pipeline";
 import { reportHash } from "../lib/hash";
 
-const reset = () => { clearCgCache(); delete process.env.GEMINI_API_KEY; };
+const reset = () => { clearCgCache(); delete process.env.GEMINI_API_KEY; delete process.env.GROQ_API_KEY; };
 
 test("isMint detects base58 32-44", () => {
   ok(isMint(MINT)); ok(!isMint("bonk")); ok(!isMint("0OIl" + MINT.slice(4)));

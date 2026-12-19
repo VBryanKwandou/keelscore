@@ -4,7 +4,7 @@ Short version for judges: [README.md](../README.md).
 
 | Demo video (1:39) | Live app | Repo |
 |---|---|---|
-| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/bryankwandou/keelscore |
+| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/VBryanKwandou/keelscore |
 
 **Check the keel before you hold the coin.**
 
@@ -123,7 +123,7 @@ The decisive fact for AI Frontier is not on any price chart. It is one field in 
 ## 4. Quick start
 
 ```bash
-git clone https://github.com/bryankwandou/keelscore.git
+git clone https://github.com/VBryanKwandou/keelscore.git
 cd keelscore
 npm ci
 cp .env.example .env.local        # then put your CoinGecko API key in .env.local
@@ -170,7 +170,7 @@ You need **Node.js 18 or newer** (20 LTS recommended) and a **CoinGecko API key*
 PowerShell alternative:
 
 ```powershell
-git clone https://github.com/bryankwandou/keelscore.git
+git clone https://github.com/VBryanKwandou/keelscore.git
 cd keelscore
 npm ci
 Copy-Item .env.example .env.local
@@ -182,7 +182,7 @@ npm run build; if ($?) { npm start }
 
 ```bash
 brew install node@20           # or use the installer from nodejs.org
-git clone https://github.com/bryankwandou/keelscore.git && cd keelscore
+git clone https://github.com/VBryanKwandou/keelscore.git && cd keelscore
 npm ci && cp .env.example .env.local && open -e .env.local
 npm run build && npm start
 ```
@@ -192,7 +192,7 @@ npm run build && npm start
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt-get install -y nodejs git
-git clone https://github.com/bryankwandou/keelscore.git && cd keelscore
+git clone https://github.com/VBryanKwandou/keelscore.git && cd keelscore
 npm ci && cp .env.example .env.local && nano .env.local
 npm run build && npm start
 ```

@@ -2,11 +2,7 @@
 
 | Video demo (1:39) | Aplikasi | Repo |
 |---|---|---|
-| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/bryankwandou/keelscore |
-
-| Video demo (1:39) | Aplikasi | Repo |
-|---|---|---|
-| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/bryankwandou/keelscore |
+| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/VBryanKwandou/keelscore |
 
 **Periksa lunasnya sebelum memegang koinnya.**
 
@@ -24,7 +20,7 @@ Label peringkat di aplikasi tetap memakai bahasa Inggris (Healthy, Caution, Risk
 ## 1. Mulai cepat
 
 ```bash
-git clone https://github.com/bryankwandou/keelscore.git
+git clone https://github.com/VBryanKwandou/keelscore.git
 cd keelscore
 npm ci
 cp .env.example .env.local        # lalu isi key CoinGecko Anda di .env.local
@@ -64,8 +60,10 @@ Semua pengaturan berupa variabel lingkungan, dibaca dari `.env.local` saat penge
 | Variabel | Wajib | Bawaan | Fungsi |
 |---|---|---|---|
 | `COINGECKO_API_KEY` | ya | tidak ada | Key CoinGecko Pro API. Hanya dipakai di server, dikirim lewat header `x-cg-pro-api-key`. Tidak pernah dikirim ke browser dan dihapus dari setiap path endpoint yang disimpan sebagai bukti. |
-| `GEMINI_API_KEY` | tidak | tidak ada | Menjalankan tiga agen. Tanpa key ini aplikasi memakai jalur deterministik dan tetap menghasilkan laporan lengkap dengan skor yang sama. |
-| `GEMINI_MODEL` | tidak | `gemini-3.5-flash` | Model yang dipakai agen. |
+| `GEMINI_API_KEY` | tidak | tidak ada | Menjalankan tiga agen di model Gemini flash-lite. |
+| `GEMINI_MODEL` | tidak | `gemini-3.5-flash-lite` | Model pertama yang dicoba agen. |
+| `GROQ_API_KEY` | tidak | tidak ada | Penyedia kedua, dipakai saat semua model Gemini gagal (tagihan, kuota, gangguan). Tanpa kedua key ini aplikasi memakai jalur deterministik dan tetap menghasilkan laporan lengkap dengan skor yang sama. |
+| `GROQ_MODEL` | tidak | `openai/gpt-oss-120b` | Model yang dipakai di Groq. |
 | `SOLANA_RPC_URL` | tidak | `https://api.mainnet-beta.solana.com` | RPC mainnet untuk membaca akun mint (hanya baca). RPC pribadi menghindari batas laju RPC publik. |
 | `NEXT_PUBLIC_SOLANA_DEVNET_RPC` | tidak | `https://api.devnet.solana.com` | RPC devnet yang dipakai browser untuk mengirim dan membaca transaksi memo. |
 
@@ -215,6 +213,7 @@ Tanpa ada yang menempel mint. Setiap 6 jam GitHub Actions (`.github/workflows/wa
 
 - Brief hanya ditulis ketika rating berubah atau knockout mint/freeze muncul. Brief memuat alasan, id bukti, dan kalimat agen yang ditolak gerbang angka.
 - Setiap run, termasuk yang tenang, ditambahkan ke `watch/runs.jsonl` lalu di-commit, jadi riwayatnya bisa diaudit.
+- Kalau agennya berhenti (tidak ada model yang menjawab) atau hidup lagi, pemantau menulis brief kesehatan beserta sebabnya. Ratingnya tetap berlaku, karena semua skor dihitung kode.
 - Analisis yang gagal dicatat sebagai error; state lama dipertahankan dan tidak ada angka yang ditebak.
 - Pengiriman opsional ke Discord (`DISCORD_WEBHOOK_URL`) atau Telegram (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`) lewat secret repo.
 - Halaman https://keelscore.vercel.app/watch menampilkan run terakhir dan brief terbaru langsung dari file di repo.

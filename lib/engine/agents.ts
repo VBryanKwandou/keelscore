@@ -1,4 +1,4 @@
-// Agents A1 (data), A2 (research), A3 (scoring explanations). ReAct loops over Gemini function calling.
+// Agents A1 (data), A2 (research), A3 (scoring explanations). ReAct loops over function calling.
 // Agents gather and explain; code owns every score and gates every number they write.
 
 import type { Finding, IndicatorResult, Report } from "../types";
@@ -7,7 +7,7 @@ import { Ctx, type Slot } from "./context";
 import {
   toolChart, toolCoin, toolPeers, toolPools, toolReadMint, toolSearch, toolTokenInfo, toolTopHolders, type CoinCore,
 } from "./data";
-import { callGeminiHedged, type Content, type FunctionDecl } from "./gemini";
+import { callModelHedged, type Content, type FunctionDecl } from "./gemini";
 import { checkText, citedIds } from "./gate";
 import { templateCounter, templateFindings, templateReason, templateSelfChecks } from "./templates";
 
@@ -32,7 +32,8 @@ async function reactLoop(
     steps += 1;
     const t0 = Date.now();
     // Hedged: a second model starts if the first is slow; the first answer wins.
-    const reply = await callGeminiHedged({ system, contents, tools, json: opts.json, timeoutMs: Math.min(20_000, ctx.remaining() - BUDGET_MARGIN_MS / 2) });
+    const reply = await callModelHedged({ system, contents, tools, json: opts.json, timeoutMs: Math.min(20_000, ctx.remaining() - BUDGET_MARGIN_MS / 2) });
+    ctx.models.add(reply.model);
     ctx.step({
       agent, kind: "llm", name: `step ${steps}`, ok: true, ms: Date.now() - t0,
       detail: `${reply.model} · ` + (reply.calls.length ? `calls: ${reply.calls.map((c) => c.name).join(", ")}` : `answer (${reply.text.length} chars)`),

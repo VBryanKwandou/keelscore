@@ -4,11 +4,11 @@ Versi ringkas untuk juri: [README.id.md](../README.id.md).
 
 | Video demo (1:39) | Aplikasi | Repo |
 |---|---|---|
-| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/bryankwandou/keelscore |
+| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/VBryanKwandou/keelscore |
 
 | Video demo (1:39) | Aplikasi | Repo |
 |---|---|---|
-| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/bryankwandou/keelscore |
+| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/VBryanKwandou/keelscore |
 
 **Periksa lunasnya sebelum memegang koinnya.**
 
@@ -129,7 +129,7 @@ Fakta penentu untuk AI Frontier tidak terlihat di grafik harga mana pun. Ia hany
 ## 4. Mulai cepat
 
 ```bash
-git clone https://github.com/bryankwandou/keelscore.git
+git clone https://github.com/VBryanKwandou/keelscore.git
 cd keelscore
 npm ci
 cp .env.example .env.local        # lalu isi key CoinGecko Anda di .env.local
@@ -176,7 +176,7 @@ Yang dibutuhkan hanya **Node.js 18 atau lebih baru** (disarankan 20 LTS) dan **k
 Alternatif PowerShell:
 
 ```powershell
-git clone https://github.com/bryankwandou/keelscore.git
+git clone https://github.com/VBryanKwandou/keelscore.git
 cd keelscore
 npm ci
 Copy-Item .env.example .env.local
@@ -188,7 +188,7 @@ npm run build; if ($?) { npm start }
 
 ```bash
 brew install node@20           # atau installer dari nodejs.org
-git clone https://github.com/bryankwandou/keelscore.git && cd keelscore
+git clone https://github.com/VBryanKwandou/keelscore.git && cd keelscore
 npm ci && cp .env.example .env.local && open -e .env.local
 npm run build && npm start
 ```
@@ -198,7 +198,7 @@ npm run build && npm start
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt-get install -y nodejs git
-git clone https://github.com/bryankwandou/keelscore.git && cd keelscore
+git clone https://github.com/VBryanKwandou/keelscore.git && cd keelscore
 npm ci && cp .env.example .env.local && nano .env.local
 npm run build && npm start
 ```

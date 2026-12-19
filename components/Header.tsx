@@ -107,7 +107,7 @@ export function Footer() {
         <div className="md:col-span-4 space-y-2 md:text-end">
           <Attribution />
           <p className="muted">Solana mainnet RPC · Solana devnet Memo program</p>
-          <a className="block navlink-plain" href="https://github.com/bryankwandou/keelscore" target="_blank" rel="noopener noreferrer">
+          <a className="block navlink-plain" href="https://github.com/VBryanKwandou/keelscore" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
         </div>

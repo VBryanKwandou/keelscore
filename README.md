@@ -2,7 +2,7 @@
 
 | Demo video (1:38) | Live app | Repo |
 |---|---|---|
-| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/bryankwandou/keelscore |
+| https://x.com/nayrbryanGaming/status/2132023017970815481 | https://keelscore.vercel.app | https://github.com/VBryanKwandou/keelscore |
 
 **Check the keel before you hold the coin.**
 
@@ -18,7 +18,7 @@ Keelscore rates a token's current condition. It does **not** forecast price, and
 ## 1. Quick start
 
 ```bash
-git clone https://github.com/bryankwandou/keelscore.git
+git clone https://github.com/VBryanKwandou/keelscore.git
 cd keelscore
 npm ci
 cp .env.example .env.local        # then put your CoinGecko API key in .env.local
@@ -58,8 +58,10 @@ All settings are environment variables, read from `.env.local` in development an
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
 | `COINGECKO_API_KEY` | yes | none | CoinGecko Pro API key. Used only on the server, sent in the `x-cg-pro-api-key` header. Never sent to the browser and stripped from every endpoint path stored as evidence. |
-| `GEMINI_API_KEY` | no | none | Runs the three agents. Without it the app takes the deterministic path and still produces a full report with the same scores. |
-| `GEMINI_MODEL` | no | `gemini-3.5-flash` | Model used by the agents. |
+| `GEMINI_API_KEY` | no | none | Runs the three agents on Gemini flash-lite models. |
+| `GEMINI_MODEL` | no | `gemini-3.5-flash-lite` | First model the agents try. |
+| `GROQ_API_KEY` | no | none | Second provider, used when every Gemini model fails (billing, quota, outage). With neither key the app takes the deterministic path and still produces a full report with the same scores. |
+| `GROQ_MODEL` | no | `openai/gpt-oss-120b` | Model used on Groq. |
 | `SOLANA_RPC_URL` | no | `https://api.mainnet-beta.solana.com` | Mainnet RPC for the read-only mint account check. A private RPC avoids public rate limits. |
 | `NEXT_PUBLIC_SOLANA_DEVNET_RPC` | no | `https://api.devnet.solana.com` | Devnet RPC the browser uses to send and read the memo transaction. |
 
@@ -211,6 +213,7 @@ Nobody has to paste a mint. Every 6 hours GitHub Actions (`.github/workflows/wat
 
 - A brief is written only when a rating changes or a mint/freeze knockout appears. The brief carries the reasons, the evidence ids and the agent sentences the number gate rejected.
 - Every run, quiet ones included, is appended to `watch/runs.jsonl` and committed, so the history can be audited.
+- If the agents stop (no model answers) or come back, the watcher writes a health brief with the reason. The ratings still hold, because code computes every score.
 - A failed analysis is logged as an error; the previous state is kept and no number is guessed.
 - Optional delivery to Discord (`DISCORD_WEBHOOK_URL`) or Telegram (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`) through repo secrets.
 - https://keelscore.vercel.app/watch shows the last run and the latest brief, read straight from the files in the repo.
