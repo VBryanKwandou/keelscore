@@ -11,10 +11,10 @@
       "A2",
       "A3"
     ],
-    "model": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
-    "rejected": 1,
-    "hash": "fc9968897d5c5b6bbab1521f68451bac9e4d4e03b14af7d0a3f8e3d8a7878c74",
-    "asOf": "2026-12-20T19:04:58.211Z",
+    "model": "gemini-3.5-flash-lite",
+    "rejected": 0,
+    "hash": "fc67c88e59ecb29de282ddb0df19f9edce8210aa89c38d49255f9c5fb4166440",
+    "asOf": "2026-12-21T01:48:17.333Z",
     "indicatorScores": {
       "D1a": 50,
       "D1b": 100,
@@ -41,9 +41,9 @@
       "A3"
     ],
     "model": "gemini-3.5-flash-lite",
-    "rejected": 1,
-    "hash": "da6686a9ede857a61aa8b4f795932977cc03abdfa69a3aa3e2dbd0deec105966",
-    "asOf": "2026-12-20T19:05:18.159Z",
+    "rejected": 2,
+    "hash": "290ef9c998f44ab0d32ac08fdf3a5fa26d772f1b1918840034f722482736a17a",
+    "asOf": "2026-12-21T01:48:36.682Z",
     "indicatorScores": {
       "D1a": 100,
       "D1b": 100,
@@ -69,10 +69,10 @@
       "A2",
       "A3"
     ],
-    "model": "gemini-3.5-flash-lite",
-    "rejected": 3,
-    "hash": "f72e53d4bb1d5f2f87cedb0826cd6891ee0034a0029fcf854edeea2b85c3078b",
-    "asOf": "2026-12-20T19:05:35.339Z",
+    "model": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+    "rejected": 0,
+    "hash": "7cfefb334b07139f61caa591ffdeef7ccaab4e0d2f974eb1b46a01008a8e6309",
+    "asOf": "2026-12-21T01:48:55.257Z",
     "indicatorScores": {
       "D1a": 100,
       "D1b": 100,
@@ -98,10 +98,10 @@
       "A2",
       "A3"
     ],
-    "model": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+    "model": "gemini-3.5-flash-lite",
     "rejected": 3,
-    "hash": "d27b5ba680c27b8ce838f75cb2b3d5283788e6ba8d4a9022e02a49744ab2a893",
-    "asOf": "2026-12-20T19:05:51.889Z",
+    "hash": "4493a5f4e4bb1239a35a7bc0d1e66f7ab3e3d64ccb9a33c8cdbfdaf69c81d172",
+    "asOf": "2026-12-21T01:49:16.897Z",
     "indicatorScores": {
       "D1a": 100,
       "D1b": 100,
@@ -117,7 +117,7 @@
   },
   "pyth-network": {
     "outlook": "Healthy",
-    "score": 80,
+    "score": 85,
     "knockout": false,
     "knockoutReasons": [],
     "noData": [],
@@ -128,9 +128,9 @@
       "A3"
     ],
     "model": "gemini-3.5-flash-lite",
-    "rejected": 1,
-    "hash": "59831feb727c614ac314eb809976945ba2451722df409ec7f22ca06bdaa0f102",
-    "asOf": "2026-12-20T19:06:07.241Z",
+    "rejected": 0,
+    "hash": "1abab6d8abbb3cb1230c3e698282e25167b5d32290d2942c2deae298a1ed0cac",
+    "asOf": "2026-12-21T01:49:34.705Z",
     "indicatorScores": {
       "D1a": 50,
       "D1b": 100,
@@ -139,7 +139,7 @@
       "D2b": 100,
       "D2c": 50,
       "D2d": 100,
-      "D3a": 50,
+      "D3a": 100,
       "D3b": 50,
       "D3c": 100
     }
@@ -157,9 +157,9 @@
       "A3"
     ],
     "model": "gemini-3.5-flash-lite",
-    "rejected": 0,
-    "hash": "9b6e0f7edb08da4b0a72f921d0c3069999ee014888016d7cb624c145b0bd2297",
-    "asOf": "2026-12-20T19:06:24.379Z",
+    "rejected": 2,
+    "hash": "6e66e9cee13044fc3a0af4d07f990533add9e4b4302eeab93bfcf8230bf54797",
+    "asOf": "2026-12-21T01:49:51.325Z",
     "indicatorScores": {
       "D1a": 50,
       "D1b": 100,
@@ -175,7 +175,7 @@
   },
   "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ": {
     "outlook": "Risky",
-    "score": 35,
+    "score": 40,
     "knockout": true,
     "knockoutReasons": [
       "D2a Mint authority revoked: set (Gvu8…fZSk) [E4, E-calc]"
@@ -189,13 +189,13 @@
       "A2",
       "A3"
     ],
-    "model": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
-    "rejected": 0,
-    "hash": "6541a469675db3a926a1d6caf61d40cc35e597a3273cde180f9f50040c75fa73",
-    "asOf": "2026-12-20T19:06:41.144Z",
+    "model": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+    "rejected": 1,
+    "hash": "938163e05d912b7ecdfd361a8aad6208a176e97e317760b4728a31fe528cea4c",
+    "asOf": "2026-12-21T01:50:06.091Z",
     "indicatorScores": {
       "D1a": 50,
-      "D1b": 0,
+      "D1b": 50,
       "D1c": 0,
       "D2a": 0,
       "D2b": 100,
