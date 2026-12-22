@@ -11,10 +11,10 @@
       "A2",
       "A3"
     ],
-    "model": "gemini-3.5-flash-lite",
-    "rejected": 3,
-    "hash": "65469086fd620a87221bea891304f7291984710f6879264abba0dd4fa08a5d80",
-    "asOf": "2026-12-21T19:10:36.752Z",
+    "model": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+    "rejected": 0,
+    "hash": "603db9630917eb7086f67490422b7951ecfbda01bcbb6fc99f585529bf6a10be",
+    "asOf": "2026-12-22T01:28:21.798Z",
     "indicatorScores": {
       "D1a": 50,
       "D1b": 100,
@@ -30,7 +30,7 @@
   },
   "jupiter-exchange-solana": {
     "outlook": "Healthy",
-    "score": 80,
+    "score": 85,
     "knockout": false,
     "knockoutReasons": [],
     "noData": [],
@@ -40,10 +40,10 @@
       "A2",
       "A3"
     ],
-    "model": "gemini-3.5-flash-lite",
-    "rejected": 0,
-    "hash": "4ae263a518c497ec174a6ab94f301fb673e52deb0500247bd07caeda171f71b0",
-    "asOf": "2026-12-21T19:11:01.214Z",
+    "model": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+    "rejected": 2,
+    "hash": "01d6186cffd4c158caa539ceec406d465be04066e4884c299058b6c847892f0b",
+    "asOf": "2026-12-22T01:28:48.867Z",
     "indicatorScores": {
       "D1a": 100,
       "D1b": 100,
@@ -52,7 +52,7 @@
       "D2b": 100,
       "D2c": 0,
       "D2d": 100,
-      "D3a": 50,
+      "D3a": 100,
       "D3b": 50,
       "D3c": 100
     }
@@ -70,9 +70,9 @@
       "A3"
     ],
     "model": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
-    "rejected": 2,
-    "hash": "595c934366c2c50a20ca24a8da1bec5589222bf0da0a4559bc7aae024cdb2523",
-    "asOf": "2026-12-21T19:11:20.849Z",
+    "rejected": 0,
+    "hash": "989a06dd103b68fa43a3c274865d71d7e373e113cbe07fcd5d6c7140a34a820c",
+    "asOf": "2026-12-22T01:29:08.469Z",
     "indicatorScores": {
       "D1a": 100,
       "D1b": 100,
@@ -98,10 +98,10 @@
       "A2",
       "A3"
     ],
-    "model": "gemini-3.1-flash-lite, gemini-3.5-flash-lite, openai/gpt-oss-120b",
-    "rejected": 0,
-    "hash": "2bed6d3bafc03622293284d4342db6fdf94f8678e0501657d4afadb8ea6a7511",
-    "asOf": "2026-12-21T19:11:46.443Z",
+    "model": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+    "rejected": 1,
+    "hash": "5c2b7e05246869cf481b3ef24b8ee7dfac05a14a39e80926cf80f56f9eb45c62",
+    "asOf": "2026-12-22T01:29:26.986Z",
     "indicatorScores": {
       "D1a": 100,
       "D1b": 100,
@@ -128,9 +128,9 @@
       "A3"
     ],
     "model": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
-    "rejected": 0,
-    "hash": "bff5acf263e9607fbc315fc2ae712bb204dda043a8ed80dde1c0bc30e5ad8f71",
-    "asOf": "2026-12-21T19:12:11.619Z",
+    "rejected": 3,
+    "hash": "2354b0f8d48f00497e6f109bd99a53743d2936bbb3cf47d9b53923c7e9a2b97b",
+    "asOf": "2026-12-22T01:29:54.393Z",
     "indicatorScores": {
       "D1a": 50,
       "D1b": 100,
@@ -156,10 +156,10 @@
       "A2",
       "A3"
     ],
-    "model": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
-    "rejected": 3,
-    "hash": "f69d16670c7ffcdbac1baafcf455894888426b61e2a052fcd04c10f8954ab796",
-    "asOf": "2026-12-21T19:12:35.443Z",
+    "model": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+    "rejected": 2,
+    "hash": "8b56bb2a0c0a25b5b09431482cf2951eaf650f09af89bc917c65be9087317d41",
+    "asOf": "2026-12-22T01:30:21.172Z",
     "indicatorScores": {
       "D1a": 50,
       "D1b": 100,
@@ -175,33 +175,31 @@
   },
   "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ": {
     "outlook": "Risky",
-    "score": 40,
+    "score": 45,
     "knockout": true,
     "knockoutReasons": [
       "D2a Mint authority revoked: set (Gvu8…fZSk) [E3, E-calc]"
     ],
-    "noData": [
-      "D3a"
-    ],
+    "noData": [],
     "mode": "agentic",
     "agentsRun": [
       "A1",
       "A2",
       "A3"
     ],
-    "model": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
-    "rejected": 0,
-    "hash": "a1c7f8ce302e666fc5402cae8595037d3d37d8cb1613dc70241cd68b2b480456",
-    "asOf": "2026-12-21T19:13:09.155Z",
+    "model": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+    "rejected": 3,
+    "hash": "19fc1adc776db9101415e425c27364e974bd7a7f37d311fabe9eea23c92d901a",
+    "asOf": "2026-12-22T01:30:48.372Z",
     "indicatorScores": {
       "D1a": 50,
-      "D1b": 50,
+      "D1b": 0,
       "D1c": 0,
       "D2a": 0,
       "D2b": 100,
       "D2c": 0,
       "D2d": 100,
-      "D3a": 0,
+      "D3a": 100,
       "D3b": 100,
       "D3c": 0
     }
