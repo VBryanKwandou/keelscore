@@ -3,7 +3,7 @@
 
 export const revalidate = 300;
 
-const RAW = "https://raw.githubusercontent.com/VBryanKwandou/keelscore/main/watch";
+const RAW = "https://vbryan-cron-hub.atlasquant-edge.workers.dev/keelscore";
 
 type Result = {
   query: string;
